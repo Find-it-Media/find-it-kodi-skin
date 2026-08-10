@@ -21,44 +21,52 @@ class SkinContractTests(unittest.TestCase):
     def test_all_skin_xml_is_well_formed(self):
         self.assertTrue(validate())
 
-    def test_home_is_icon_only_and_integrates_find_it(self):
+    def test_home_uses_the_briefed_top_navigation_and_sections(self):
         home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")
         self.assertIn("plugin://plugin.video.findit/", home)
-        self.assertIn('include content="WidgetListFindIt"', home)
         self.assertIn('<control type="fixedlist" id="9000">', home)
         root = ElementTree.parse(ROOT / "xml" / "Home.xml").getroot()
         menu = root.find(".//control[@type='fixedlist'][@id='9000']")
         self.assertIsNotNone(menu)
-        self.assertEqual(menu.findall(".//control[@type='label']"), [])
         ids = [item.find("property[@name='id']").text for item in menu.findall("./content/item")]
-        self.assertEqual(
-            ids,
-            [
-                "movies",
-                "tvshows",
-                "livetv",
-                "continue",
-                "trending",
-                "popular",
-                "search",
-            ],
-        )
-        for menu_id in ("continue", "trending", "popular"):
-            self.assertIn("ListItem.Property(id),{})".format(menu_id), home)
-        self.assertIn("action=media_root&amp;type=movie", home)
-        self.assertIn("action=media_root&amp;type=series", home)
+        self.assertEqual(ids, ["home", "shows", "movies", "lists", "settings"])
+        for section in ids:
+            self.assertIn("ListItem.Property(id),{})".format(section), home)
+        self.assertIn("FIND IT", home)
+        self.assertIn("findit-mark-v2.png", home)
         self.assertIn("action=search_menu", home)
+
+    def test_home_has_featured_hero_and_ten_reusable_shelves(self):
+        root = ElementTree.parse(ROOT / "xml" / "Home.xml").getroot()
+        home_group = root.find(".//control[@type='group'][@id='3000']")
+        self.assertIsNotNone(home_group)
+        hero = home_group.find(".//include[@content='FindItHero']")
+        self.assertIsNotNone(hero)
+        self.assertEqual(hero.find("param[@name='list_id']").attrib["value"], "3100")
+        shelves = home_group.findall(".//include[@content='FindItPosterShelf']")
+        shelves += home_group.findall(".//include[@content='FindItLandscapeShelf']")
+        self.assertEqual(len(shelves), 10)
+        components = (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8")
+        for include_name in ("FindItHero", "FindItPosterShelf", "FindItLandscapeShelf"):
+            self.assertIn('include name="{}"'.format(include_name), components)
 
     def test_home_widgets_follow_manifest_routes(self):
         home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")
-        self.assertIn("action=home_continue&amp;type=movie", home)
-        self.assertIn("action=home_continue&amp;type=series", home)
+        self.assertIn("action=home_continue", home)
         self.assertIn("action=home_recent&amp;type=movie", home)
         self.assertIn("action=home_recent&amp;type=series", home)
         for media_type in ("movie", "series", "anime"):
             self.assertIn("action=home_feed&amp;type={}".format(media_type), home)
-        for feed in ("trending", "popular", "anticipated", "recommendations", "new"):
+        for feed in ("trending", "popular", "anticipated", "recommendations"):
             self.assertIn("feed={}".format(feed), home)
+
+    def test_shows_movies_lists_and_settings_are_purposeful(self):
+        home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")
+        for group_id in ("4000", "5000", "6000", "7000"):
+            self.assertIn('<control type="group" id="{}">'.format(group_id), home)
+        for action in ("genres", "smart", "favourites", "providers"):
+            self.assertIn("action={}".format(action), home)
+        self.assertIn("Addon.OpenSettings(plugin.video.findit)", home)
 
     def test_wall_500_covers_find_it_content(self):
         wall = (ROOT / "xml" / "View_500_Wall.xml").read_text(encoding="utf-8")
@@ -66,12 +74,13 @@ class SkinContractTests(unittest.TestCase):
         for content in ("movies", "tvshows", "seasons", "episodes", "videos", "addons", "favourites"):
             self.assertIn("Container.Content({})".format(content), wall)
 
-    def test_black_flat_palette(self):
+    def test_obsidian_crimson_palette(self):
         colors = ElementTree.parse(ROOT / "colors" / "defaults.xml").getroot()
         values = {node.attrib["name"]: (node.text or "").upper() for node in colors.findall("color")}
-        self.assertEqual(values["background"], "FF000000")
-        self.assertEqual(values["primary_background"], "FF050608")
-        self.assertEqual(values["button_focus"], "FF35D0E8")
+        self.assertEqual(values["background"], "FF141414")
+        self.assertEqual(values["primary_background"], "FF101113")
+        self.assertEqual(values["button_focus"], "FFE50914")
+        self.assertEqual(values["findit_crimson"], "FFE50914")
 
     def test_package_has_one_root_and_no_development_files(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -80,6 +89,9 @@ class SkinContractTests(unittest.TestCase):
                 names = archive.namelist()
             self.assertIn("skin.findit/addon.xml", names)
             self.assertIn("skin.findit/xml/Home.xml", names)
+            self.assertIn("skin.findit/xml/Includes_FindIt.xml", names)
+            self.assertIn("skin.findit/media/findit-hero-v2.png", names)
+            self.assertIn("skin.findit/media/findit-mark-v2.png", names)
             self.assertIn("skin.findit/media/Textures.xbt", names)
             self.assertIn("skin.findit/fonts/NotoSans-Regular.ttf", names)
             self.assertIn("skin.findit/fonts/Roboto-Thin.ttf", names)

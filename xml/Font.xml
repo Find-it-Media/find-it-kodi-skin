@@ -144,6 +144,35 @@
 			<style>bold</style>
 		</font>
 		<font>
+			<name>font_findit_brand</name>
+			<filename>NotoSans-Bold.ttf</filename>
+			<size>38</size>
+			<style>bold uppercase</style>
+		</font>
+		<font>
+			<name>font_findit_nav</name>
+			<filename>NotoSans-Bold.ttf</filename>
+			<size>23</size>
+			<style>bold</style>
+		</font>
+		<font>
+			<name>font_findit_hero</name>
+			<filename>NotoSans-Bold.ttf</filename>
+			<size>62</size>
+			<style>bold</style>
+		</font>
+		<font>
+			<name>font_findit_shelf</name>
+			<filename>NotoSans-Bold.ttf</filename>
+			<size>30</size>
+			<style>bold</style>
+		</font>
+		<font>
+			<name>font_findit_meta</name>
+			<filename>NotoSans-Regular.ttf</filename>
+			<size>22</size>
+		</font>
+		<font>
 			<name>WeatherTemp</name>
 			<aspect>0.85</aspect>
 			<filename>NotoSans-Regular.ttf</filename>

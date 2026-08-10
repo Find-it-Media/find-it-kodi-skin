@@ -32,3 +32,6 @@ user translations or settings are included.
 `resources/icon.png`, `resources/fanart.jpg`, and `media/findit.png` come from
 the Find It Kodi video add-on and are distributed with this project under its
 MIT licence.
+
+`media/findit-mark-v2.png` and `media/findit-hero-v2.png` are original Find It
+skin assets created for the 0.2 design system.

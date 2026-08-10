@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="FindItOpenClose">
+		<animation effect="fade" start="0" end="100" time="220">WindowOpen</animation>
+		<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+	</include>
+
+	<include name="FindItSectionScroller">
+		<orientation>vertical</orientation>
+		<height>970</height>
+		<itemgap>18</itemgap>
+		<scrolltime tween="cubic" easing="out">240</scrolltime>
+		<usecontrolcoords>true</usecontrolcoords>
+	</include>
+
+	<include name="FindItHero">
+		<param name="visible">true</param>
+		<param name="fallback_down_id">9000</param>
+		<definition>
+			<control type="group">
+				<width>1780</width>
+				<height>500</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>1780</width>
+					<height>480</height>
+					<aspectratio align="right" aligny="center">scale</aspectratio>
+					<fadetime>280</fadetime>
+					<texture background="true" fallback="findit-hero-v2.png">$INFO[Container($PARAM[list_id]).ListItem.Art(fanart)]</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>780</width>
+					<height>480</height>
+					<texture colordiffuse="E8101113">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>760</left>
+					<top>0</top>
+					<width>280</width>
+					<height>480</height>
+					<texture colordiffuse="90101113">colors/white.png</texture>
+				</control>
+				<control type="label">
+					<left>42</left>
+					<top>56</top>
+					<width>640</width>
+					<height>34</height>
+					<font>font_findit_meta</font>
+					<textcolor>findit_crimson</textcolor>
+					<label>FIND IT SPOTLIGHT</label>
+				</control>
+				<control type="label">
+					<left>42</left>
+					<top>98</top>
+					<width>720</width>
+					<height>92</height>
+					<font>font_findit_hero</font>
+					<textcolor>white</textcolor>
+					<label>$INFO[Container($PARAM[list_id]).ListItem.Label]</label>
+					<scroll>true</scroll>
+				</control>
+				<control type="label">
+					<left>44</left>
+					<top>194</top>
+					<width>650</width>
+					<height>36</height>
+					<font>font_findit_meta</font>
+					<textcolor>findit_muted</textcolor>
+					<label>$INFO[Container($PARAM[list_id]).ListItem.Year]  $INFO[Container($PARAM[list_id]).ListItem.Rating,  RATING ]  $INFO[Container($PARAM[list_id]).ListItem.Genre,  • ]</label>
+				</control>
+				<control type="textbox">
+					<left>44</left>
+					<top>240</top>
+					<width>650</width>
+					<height>112</height>
+					<font>font_findit_meta</font>
+					<textcolor>white</textcolor>
+					<label>$INFO[Container($PARAM[list_id]).ListItem.Plot]</label>
+				</control>
+				<control type="image">
+					<left>44</left>
+					<top>364</top>
+					<width>218</width>
+					<height>54</height>
+					<texture colordiffuse="findit_crimson">colors/white.png</texture>
+				</control>
+				<control type="label">
+					<left>44</left>
+					<top>364</top>
+					<width>218</width>
+					<height>54</height>
+					<font>font_findit_nav</font>
+					<textcolor>white</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>MORE INFO</label>
+				</control>
+				<control type="panel" id="$PARAM[list_id]">
+					<left>1080</left>
+					<top>360</top>
+					<width>650</width>
+					<height>92</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="sine" easing="out">180</scrolltime>
+					<onup>9000</onup>
+					<ondown condition="Integer.IsGreater(Container($PARAM[down_id]).NumItems,0) | Container($PARAM[down_id]).IsUpdating">$PARAM[down_id]</ondown>
+					<ondown condition="!Integer.IsGreater(Container($PARAM[down_id]).NumItems,0) + !Container($PARAM[down_id]).IsUpdating">$PARAM[fallback_down_id]</ondown>
+					<itemlayout width="124" height="88">
+						<control type="image">
+							<left>6</left>
+							<top>8</top>
+							<width>108</width>
+							<height>66</height>
+							<aspectratio>scale</aspectratio>
+							<texture background="true" fallback="findit-hero-v2.png">$INFO[ListItem.Art(fanart)]</texture>
+							<colordiffuse>AAFFFFFF</colordiffuse>
+						</control>
+					</itemlayout>
+					<focusedlayout width="124" height="88">
+						<control type="image">
+							<left>1</left>
+							<top>3</top>
+							<width>118</width>
+							<height>76</height>
+							<texture colordiffuse="findit_crimson">colors/white.png</texture>
+						</control>
+						<control type="image">
+							<left>5</left>
+							<top>7</top>
+							<width>110</width>
+							<height>68</height>
+							<aspectratio>scale</aspectratio>
+							<texture background="true" fallback="findit-hero-v2.png">$INFO[ListItem.Art(fanart)]</texture>
+						</control>
+					</focusedlayout>
+					<content target="videos" limit="5">$PARAM[content_path]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="FindItPosterShelf">
+		<param name="visible">true</param>
+		<param name="up_fallback_id">9000</param>
+		<param name="down_fallback_id">9000</param>
+		<definition>
+			<control type="group">
+				<width>1780</width>
+				<height>390</height>
+				<visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating]</visible>
+				<control type="label">
+					<left>4</left>
+					<top>0</top>
+					<width>900</width>
+					<height>46</height>
+					<font>font_findit_shelf</font>
+					<textcolor>white</textcolor>
+					<label>$PARAM[header]</label>
+				</control>
+				<control type="fixedlist" id="$PARAM[list_id]">
+					<left>0</left>
+					<top>52</top>
+					<right>0</right>
+					<height>330</height>
+					<orientation>horizontal</orientation>
+					<focusposition>0</focusposition>
+					<movement>7</movement>
+					<scrolltime tween="cubic" easing="out">180</scrolltime>
+					<onup condition="Integer.IsGreater(Container($PARAM[up_id]).NumItems,0) | Container($PARAM[up_id]).IsUpdating">$PARAM[up_id]</onup>
+					<onup condition="!Integer.IsGreater(Container($PARAM[up_id]).NumItems,0) + !Container($PARAM[up_id]).IsUpdating">$PARAM[up_fallback_id]</onup>
+					<ondown condition="Integer.IsGreater(Container($PARAM[down_id]).NumItems,0) | Container($PARAM[down_id]).IsUpdating">$PARAM[down_id]</ondown>
+					<ondown condition="!Integer.IsGreater(Container($PARAM[down_id]).NumItems,0) + !Container($PARAM[down_id]).IsUpdating">$PARAM[down_fallback_id]</ondown>
+					<itemlayout width="218" height="324">
+						<control type="image">
+							<left>8</left>
+							<top>5</top>
+							<width>188</width>
+							<height>282</height>
+							<aspectratio>scale</aspectratio>
+							<texture background="true" fallback="findit-mark-v2.png">$INFO[ListItem.Art(poster)]</texture>
+							<colordiffuse>DDFFFFFF</colordiffuse>
+						</control>
+					</itemlayout>
+					<focusedlayout width="218" height="324">
+						<control type="group">
+							<animation effect="zoom" start="100" end="105" time="140" tween="sine" easing="out" center="102,145">Focus</animation>
+							<animation effect="zoom" start="105" end="100" time="120" tween="sine" easing="out" center="102,145">UnFocus</animation>
+							<control type="image">
+								<left>3</left>
+								<top>0</top>
+								<width>198</width>
+								<height>292</height>
+								<texture colordiffuse="findit_crimson">colors/white.png</texture>
+							</control>
+							<control type="image">
+								<left>8</left>
+								<top>5</top>
+								<width>188</width>
+								<height>282</height>
+								<aspectratio>scale</aspectratio>
+								<texture background="true" fallback="findit-mark-v2.png">$INFO[ListItem.Art(poster)]</texture>
+							</control>
+							<control type="label">
+								<left>4</left>
+								<top>294</top>
+								<width>198</width>
+								<height>30</height>
+								<font>font20_title</font>
+								<textcolor>white</textcolor>
+								<align>center</align>
+								<label>$INFO[ListItem.Label]</label>
+								<scroll>true</scroll>
+							</control>
+						</control>
+					</focusedlayout>
+					<content target="videos" limit="20">$PARAM[content_path]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="FindItLandscapeShelf">
+		<param name="visible">true</param>
+		<param name="up_fallback_id">9000</param>
+		<param name="down_fallback_id">9000</param>
+		<definition>
+			<control type="group">
+				<width>1780</width>
+				<height>300</height>
+				<visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating]</visible>
+				<control type="label">
+					<left>4</left>
+					<top>0</top>
+					<width>900</width>
+					<height>46</height>
+					<font>font_findit_shelf</font>
+					<textcolor>white</textcolor>
+					<label>$PARAM[header]</label>
+				</control>
+				<control type="fixedlist" id="$PARAM[list_id]">
+					<left>0</left>
+					<top>52</top>
+					<right>0</right>
+					<height>240</height>
+					<orientation>horizontal</orientation>
+					<focusposition>0</focusposition>
+					<movement>5</movement>
+					<scrolltime tween="cubic" easing="out">180</scrolltime>
+					<onup condition="Integer.IsGreater(Container($PARAM[up_id]).NumItems,0) | Container($PARAM[up_id]).IsUpdating">$PARAM[up_id]</onup>
+					<onup condition="!Integer.IsGreater(Container($PARAM[up_id]).NumItems,0) + !Container($PARAM[up_id]).IsUpdating">$PARAM[up_fallback_id]</onup>
+					<ondown condition="Integer.IsGreater(Container($PARAM[down_id]).NumItems,0) | Container($PARAM[down_id]).IsUpdating">$PARAM[down_id]</ondown>
+					<ondown condition="!Integer.IsGreater(Container($PARAM[down_id]).NumItems,0) + !Container($PARAM[down_id]).IsUpdating">$PARAM[down_fallback_id]</ondown>
+					<itemlayout width="350" height="230">
+						<control type="image">
+							<left>8</left>
+							<top>5</top>
+							<width>326</width>
+							<height>184</height>
+							<aspectratio>scale</aspectratio>
+							<texture background="true" fallback="findit-hero-v2.png">$INFO[ListItem.Art(fanart)]</texture>
+							<colordiffuse>DDFFFFFF</colordiffuse>
+						</control>
+					</itemlayout>
+					<focusedlayout width="350" height="230">
+						<control type="group">
+							<animation effect="zoom" start="100" end="104" time="140" tween="sine" easing="out" center="170,100">Focus</animation>
+							<animation effect="zoom" start="104" end="100" time="120" tween="sine" easing="out" center="170,100">UnFocus</animation>
+							<control type="image">
+								<left>3</left>
+								<top>0</top>
+								<width>336</width>
+								<height>194</height>
+								<texture colordiffuse="findit_crimson">colors/white.png</texture>
+							</control>
+							<control type="image">
+								<left>8</left>
+								<top>5</top>
+								<width>326</width>
+								<height>184</height>
+								<aspectratio>scale</aspectratio>
+								<texture background="true" fallback="findit-hero-v2.png">$INFO[ListItem.Art(fanart)]</texture>
+							</control>
+							<control type="label">
+								<left>4</left>
+								<top>198</top>
+								<width>334</width>
+								<height>30</height>
+								<font>font20_title</font>
+								<textcolor>white</textcolor>
+								<align>center</align>
+								<label>$INFO[ListItem.Label]</label>
+								<scroll>true</scroll>
+							</control>
+						</control>
+					</focusedlayout>
+					<content target="videos" limit="20">$PARAM[content_path]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+</includes>

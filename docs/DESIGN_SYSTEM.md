@@ -7,13 +7,13 @@ through Kodi colour, variable, and include files rather than repeated literals.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `surface.base` | `#FF050608` | Primary background |
-| `surface.raised` | `#FF101217` | Cards, trays, and dialogs |
-| `surface.focus` | `#FF1A1E25` | Focused dark surface |
-| `text.primary` | `#FFF4F6F8` | Titles and active labels |
-| `text.secondary` | `#FFA7AFBA` | Metadata and helper text |
+| `surface.base` | `#FF141414` | Primary background |
+| `surface.raised` | `#FF101113` | Cards, trays, and dialogs |
+| `surface.focus` | `#FF18191D` | Focused dark surface |
+| `text.primary` | `#FFFFFFFF` | Titles and active labels |
+| `text.secondary` | `#FFB3B3B3` | Metadata and helper text |
 | `text.disabled` | `#FF626A75` | Unavailable controls |
-| `accent.primary` | `#FF35D0E8` | Find It focus accent |
+| `accent.primary` | `#FFE50914` | Find It focus accent |
 | `state.success` | `#FF50C878` | Completed and available |
 | `state.warning` | `#FFF0B44D` | Warnings and partial state |
 | `state.danger` | `#FFE45B5B` | Destructive or failed state |
@@ -50,7 +50,8 @@ low-performance settings that remove scaling and fanart crossfades.
 
 ## Core components
 
-- Navigation rail
+- Horizontal primary navigation
+- Five-item spotlight hero
 - Page title and breadcrumb
 - Poster card and landscape card
 - Horizontal content rail

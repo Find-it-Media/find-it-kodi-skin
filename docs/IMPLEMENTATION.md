@@ -26,15 +26,18 @@ add-on.
 
 ## Interaction model
 
-The home rail displays only Movies, TV Shows, Live TV, and Search icons.
-Accessible labels remain in list-item data for narration and diagnostics but
-are not rendered visually. Movies and TV Shows expose manifest-derived media
-directly through Continue Watching, Recently Viewed, Trending, Popular,
-Anticipated, Recommended, New Release, and anime poster rails. Catalogue and
-filter navigation remains in the final Browse rail. Select opens the native
-information destination, Right moves into the
-active content rail, Left opens Kodi settings, and Back retains Kodi's ordinary
-window and shutdown behaviour.
+Home uses a horizontal Home / Shows / Movies / Lists / Settings menu. Moving
+down enters the active section's spotlight and then its vertically stacked,
+horizontally scrolling shelves. Home contains ten shelves; Shows and Movies
+prioritise their respective media; Lists combines curated poster shelves with
+genre, Smart Pick, favourite, and provider entry points; Settings exposes skin,
+add-on, and Kodi controls without media clutter.
+
+`Includes_FindIt.xml` owns the reusable hero, poster shelf, landscape shelf,
+section scroller, and transition components. `Home.xml` supplies only section
+composition, content paths, labels, IDs, and navigation order. Select on media
+opens its native information destination, while Back retains Kodi's ordinary
+window behaviour.
 
 Media browsing retains Kodi's standard context and information actions. View
 500 is available for movies, shows, seasons, episodes, videos, add-ons,

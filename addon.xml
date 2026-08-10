@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.findit" version="0.1.0" name="Find It" provider-name="Find It contributors; Estuary contributors">
+<addon id="skin.findit" version="0.2.0" name="Find It" provider-name="Find It contributors; Estuary contributors">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
     </requires>
@@ -14,15 +14,15 @@
         <res width="2160" height="1080" aspect="18:9" default="false" folder="xml" />
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">A black, cinematic, remote-first Kodi skin for Find It</summary>
-        <description lang="en_GB">An original television interface with icon-only home navigation, square-edged poster walls, restrained metadata, and first-class integration with plugin.video.findit.</description>
+        <summary lang="en_GB">An obsidian and crimson cinematic Kodi skin for Find It</summary>
+        <description lang="en_GB">An original remote-first television interface with top navigation, a featured spotlight, reusable media shelves, restrained metadata, and first-class integration with plugin.video.findit.</description>
         <disclaimer lang="en_GB">Find It is an independent community skin and is not affiliated with Kodi, Netflix, Stremio, or Trakt.</disclaimer>
         <platform>all</platform>
         <license>GPL-2.0-only; inherited artwork CC-BY-SA-4.0</license>
         <source>https://github.com/Find-it-Media/find-it-kodi-skin</source>
         <assets>
-            <icon>resources/icon.png</icon>
-            <fanart>resources/fanart.jpg</fanart>
+            <icon>media/findit-mark-v2.png</icon>
+            <fanart>media/findit-hero-v2.png</fanart>
         </assets>
     </extension>
 </addon>

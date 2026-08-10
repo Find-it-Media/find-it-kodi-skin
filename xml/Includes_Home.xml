@@ -112,7 +112,7 @@
 						<top>8</top>
 						<width>316</width>
 						<height>316</height>
-						<texture fallback="findit.png" background="true">$VAR[InfoWallThumbVar]</texture>
+						<texture fallback="findit-mark-v2.png" background="true">$VAR[InfoWallThumbVar]</texture>
 						<aspectratio>scale</aspectratio>
 					</control>
 					<control type="image">
@@ -152,7 +152,7 @@
 							<top>8</top>
 							<width>316</width>
 							<height>316</height>
-							<texture fallback="findit.png" background="true">$VAR[InfoWallThumbVar]</texture>
+							<texture fallback="findit-mark-v2.png" background="true">$VAR[InfoWallThumbVar]</texture>
 							<aspectratio>scale</aspectratio>
 						</control>
 						<control type="image">

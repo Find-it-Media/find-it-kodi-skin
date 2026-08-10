@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 - 2026-08-10
+
+- Rebuilt Home from the ground up around the approved premium streaming brief.
+- Replaced the icon rail with Home, Shows, Movies, Lists, and Settings top
+  navigation plus compact search and settings utilities.
+- Added a real five-item fanart spotlight with title, rating, genres, plot,
+  indicators, and a clear information action.
+- Added ten Home shelves and dedicated Shows, Movies, Lists, and Settings
+  compositions backed by reusable hero, poster, and landscape includes.
+- Replaced the blue palette and glossy branding with obsidian, crimson, white,
+  and muted silver tokens plus original Find It hero and compact-mark assets.
+- Expanded the skin contract to nine passing tests.
+
 ## 0.1.0 - 2026-08-10
 
 - Established a complete Kodi 21 skin compatibility foundation from Estuary.
