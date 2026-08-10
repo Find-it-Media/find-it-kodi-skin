@@ -25,11 +25,13 @@ for text over fanart; do not use decorative gradients or glass effects.
 
 Use an 8-pixel base grid at 1920x1080. Standard steps are 8, 16, 24, 32, 48,
 64, and 96 pixels. Primary safe margins begin at 72 pixels horizontally and 54
-pixels vertically. Corners are subtle: 0 to 8 pixels, never pill-shaped by
-default.
+pixels vertically. Media corners are subtly rounded at roughly 8 to 12 pixels,
+never pill-shaped; square cards remain available as a user preference.
 
 Focused posters may scale by roughly 4 percent when this does not disrupt the
 row. Every focus treatment also needs a high-contrast border or luminance shift.
+Only the active shelf may retain its bright artwork, title, and accent baseline;
+inactive shelves preserve position without leaving stale focused metadata.
 
 ## Typography
 

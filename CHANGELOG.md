@@ -13,7 +13,14 @@
   and muted silver tokens plus original Find It hero and compact-mark assets.
 - Softened poster and landscape focus from heavy crimson frames to subtle lift,
   full-bright artwork, and a three-pixel crimson baseline.
-- Expanded the skin contract to ten passing tests.
+- Made focused titles, brightness, and accent lines belong only to the active
+  shelf so previously selected rows return to clean artwork.
+- Added rounded poster and landscape corners, with square cards available as
+  an appearance option.
+- Added a dedicated Find It settings category for accent colour, compact
+  nine-across shelves, focused titles, reduced motion, spotlight plot, and
+  restoring recommended defaults.
+- Expanded the skin contract to eleven passing tests.
 
 ## 0.1.0 - 2026-08-10
 

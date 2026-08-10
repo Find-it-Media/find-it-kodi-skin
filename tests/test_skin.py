@@ -84,16 +84,32 @@ class SkinContractTests(unittest.TestCase):
 
     def test_media_shelves_use_restrained_focus_lines(self):
         root = ElementTree.parse(ROOT / "xml" / "Includes_FindIt.xml").getroot()
-        expected = {"FindItPosterShelf": ("188", "3"), "FindItLandscapeShelf": ("326", "3")}
+        expected = {"FindItPosterRail": ("$PARAM[art_width]", "3"), "FindItLandscapeShelf": ("326", "3")}
         for name, dimensions in expected.items():
             include = root.find("./include[@name='{}']".format(name))
             self.assertIsNotNone(include)
             accents = []
             for image in include.findall(".//focusedlayout//control[@type='image']"):
                 texture = image.find("texture")
-                if texture is not None and texture.attrib.get("colordiffuse") == "findit_crimson":
+                if texture is not None and texture.attrib.get("colordiffuse") == "$VAR[FindItAccentColorVar]":
                     accents.append((image.findtext("width"), image.findtext("height")))
             self.assertEqual(accents, [dimensions])
+
+    def test_find_it_personalisation_is_exposed_and_focus_owned(self):
+        components = (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8")
+        settings = (ROOT / "xml" / "SkinSettings.xml").read_text(encoding="utf-8")
+        self.assertIn("Control.HasFocus($PARAM[list_id])", components)
+        self.assertIn("findit-poster-mask.png", components)
+        self.assertIn("findit-landscape-mask.png", components)
+        for setting in (
+            "findit_accent",
+            "findit_square_cards",
+            "findit_compact_posters",
+            "findit_hide_focus_titles",
+            "findit_reduce_motion",
+            "findit_hide_hero_plot",
+        ):
+            self.assertIn(setting, settings)
 
     def test_package_has_one_root_and_no_development_files(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -105,6 +121,8 @@ class SkinContractTests(unittest.TestCase):
             self.assertIn("skin.findit/xml/Includes_FindIt.xml", names)
             self.assertIn("skin.findit/media/findit-hero-v2.png", names)
             self.assertIn("skin.findit/media/findit-mark-v2.png", names)
+            self.assertIn("skin.findit/media/findit-poster-mask.png", names)
+            self.assertIn("skin.findit/media/findit-landscape-mask.png", names)
             self.assertIn("skin.findit/media/Textures.xbt", names)
             self.assertIn("skin.findit/fonts/NotoSans-Regular.ttf", names)
             self.assertIn("skin.findit/fonts/Roboto-Thin.ttf", names)

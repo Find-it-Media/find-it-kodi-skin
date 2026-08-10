@@ -19,7 +19,7 @@ components.
 The current preview is a ground-up home redesign with a Home / Shows / Movies /
 Lists / Settings top menu, a five-item cinematic spotlight, ten reusable Home
 shelves, dedicated section layouts, utility search and settings actions, and
-poster or landscape cards with focused metadata below the artwork. Wall view
+rounded poster or landscape cards with active-shelf metadata below the artwork. Wall view
 500 remains aligned with the video add-on's default.
 
 ## Build and install
@@ -38,6 +38,9 @@ file** screen. Kodi will ask whether to switch to Find It after installation.
 - Cinematic artwork without sacrificing title and focus legibility.
 - A small component system instead of one-off XML per screen.
 - Consistent poster walls, horizontal rails, detail views, and episode rows.
+- A dedicated Find It settings page with four accent choices, comfortable or
+  compact poster density, square or rounded media, title visibility, and a
+  reduced-motion option.
 - Smooth performance on modest Kodi hardware at both 1080p and 4K.
 - Accessible contrast, scalable type, reduced-motion options, and useful
   missing-art fallbacks.

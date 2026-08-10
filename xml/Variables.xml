@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+	<variable name="FindItAccentColorVar">
+		<value condition="String.IsEqual(Skin.String(findit_accent),white)">FFFFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(findit_accent),blue)">FF4DA3FF</value>
+		<value condition="String.IsEqual(Skin.String(findit_accent),amber)">FFFFB020</value>
+		<value>FFE50914</value>
+	</variable>
+	<variable name="FindItAccentNameVar">
+		<value condition="String.IsEqual(Skin.String(findit_accent),white)">White</value>
+		<value condition="String.IsEqual(Skin.String(findit_accent),blue)">Cinematic blue</value>
+		<value condition="String.IsEqual(Skin.String(findit_accent),amber)">Cinema amber</value>
+		<value>Cinematic crimson</value>
+	</variable>
 	<variable name="PVRStatusImageVar">
 		<value condition="ListItem.IsRecording">windows/pvr/record.png</value>
 		<value condition="ListItem.HasTimer | ListItem.HasTimerSchedule">windows/pvr/timer.png</value>
@@ -354,6 +366,7 @@
 		<value condition="Control.HasFocus(70055)">$LOCALIZE[24013]</value>
 	</variable>
 	<variable name="SkinSettingsHelpTextVar">
+		<value condition="Container(9000).HasFocus(5)">Tune Find It's accent, media cards, shelf density, focused labels, and motion.</value>
 		<value condition="Container(9000).HasFocus(1)">$LOCALIZE[31129]</value>
 		<value condition="Container(9000).HasFocus(2)">$LOCALIZE[31130]</value>
 		<value condition="Container(9000).HasFocus(3)">$LOCALIZE[31169]</value>

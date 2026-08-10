@@ -3,6 +3,7 @@
 	<defaultcontrol>9000</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
 	<onload condition="String.IsEmpty(Skin.String(background_overlay))">Skin.SetString(background_overlay,1)</onload>
+	<onload condition="String.IsEmpty(Skin.String(findit_accent))">Skin.SetString(findit_accent,crimson)</onload>
 	<controls>
 		<include>DefaultBackground</include>
 		<control type="multiimage">
@@ -20,6 +21,44 @@
 		<control type="group" id="10000">
 			<left>470</left>
 			<include>OpenClose_Right</include>
+			<control type="grouplist" id="640">
+				<top>133</top><left>0</left><right>0</right><bottom>140</bottom>
+				<onleft>9000</onleft><onright>60</onright><onup>640</onup><ondown>640</ondown><pagecontrol>60</pagecontrol>
+				<visible>Container(9000).HasFocus(5)</visible>
+				<control type="button" id="641">
+					<label>Accent colour</label><label2>$VAR[FindItAccentNameVar]</label2><include>DefaultSettingButton</include>
+					<onclick condition="String.IsEqual(Skin.String(findit_accent),amber)">Skin.SetString(findit_accent,crimson)</onclick>
+					<onclick condition="String.IsEqual(Skin.String(findit_accent),blue)">Skin.SetString(findit_accent,amber)</onclick>
+					<onclick condition="String.IsEqual(Skin.String(findit_accent),white)">Skin.SetString(findit_accent,blue)</onclick>
+					<onclick condition="String.IsEqual(Skin.String(findit_accent),crimson)">Skin.SetString(findit_accent,white)</onclick>
+				</control>
+				<control type="radiobutton" id="642">
+					<label>Rounded media corners</label><include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(findit_square_cards)</onclick><selected>!Skin.HasSetting(findit_square_cards)</selected>
+				</control>
+				<control type="radiobutton" id="643">
+					<label>Compact poster shelves (9 across)</label><include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(findit_compact_posters)</onclick><selected>Skin.HasSetting(findit_compact_posters)</selected>
+				</control>
+				<control type="radiobutton" id="644">
+					<label>Show title below focused card</label><include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(findit_hide_focus_titles)</onclick><selected>!Skin.HasSetting(findit_hide_focus_titles)</selected>
+				</control>
+				<control type="radiobutton" id="645">
+					<label>Subtle focus motion</label><include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(findit_reduce_motion)</onclick><selected>!Skin.HasSetting(findit_reduce_motion)</selected>
+				</control>
+				<control type="radiobutton" id="646">
+					<label>Show plot in spotlight</label><include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(findit_hide_hero_plot)</onclick><selected>!Skin.HasSetting(findit_hide_hero_plot)</selected>
+				</control>
+				<control type="button" id="647">
+					<label>Restore Find It appearance defaults</label><include>DefaultSettingButton</include>
+					<onclick>Skin.Reset(findit_square_cards)</onclick><onclick>Skin.Reset(findit_compact_posters)</onclick>
+					<onclick>Skin.Reset(findit_hide_focus_titles)</onclick><onclick>Skin.Reset(findit_reduce_motion)</onclick>
+					<onclick>Skin.Reset(findit_hide_hero_plot)</onclick><onclick>Skin.SetString(findit_accent,crimson)</onclick>
+				</control>
+			</control>
 			<control type="grouplist" id="700">
 				<top>133</top>
 				<left>0</left>
@@ -374,6 +413,10 @@
 						<label>$LOCALIZE[31170]</label>
 						<onclick>noop</onclick>
 					</item>
+					<item id="5">
+						<label>Find It</label>
+						<onclick>noop</onclick>
+					</item>
 				</content>
 			</control>
 		</control>
@@ -390,14 +433,16 @@
 				<orientation>vertical</orientation>
 				<texturesliderbackground />
 				<animation effect="slide" end="6,0" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(60)">conditional</animation>
-				<onleft>610</onleft>
-				<onright>610</onright>
+				<onleft condition="Control.IsVisible(640)">640</onleft>
+				<onleft condition="!Control.IsVisible(640)">610</onleft>
+				<onright condition="Control.IsVisible(640)">640</onright>
+				<onright condition="!Control.IsVisible(640)">610</onright>
 				<animation effect="fade" start="0" end="100" time="200" delay="300">Visible</animation>
 				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
 				<animation effect="fade" start="0" end="100" delay="300" time="320">WindowOpen</animation>
 				<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
 				<hitrect x="0" y="0" w="60" h="100%" />
-				<visible>Control.IsVisible(610)</visible>
+				<visible>Control.IsVisible(610) | Control.IsVisible(640)</visible>
 			</control>
 		</control>
 		<include content="TopBar">
