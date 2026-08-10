@@ -62,6 +62,7 @@
 						<top>10</top>
 						<include content="InfoWallMovieLayout">
 							<param name="focused" value="false" />
+							<param name="hide_status" value="true" />
 						</include>
 					</control>
 				</itemlayout>
@@ -71,13 +72,14 @@
 						<left>68</left>
 						<top>10</top>
 						<animation type="Focus">
-							<effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="230,130" />
+							<effect type="zoom" start="100" end="104" time="140" tween="sine" easing="out" center="230,240" />
 						</animation>
 						<animation type="Unfocus">
-							<effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="230,130" />
+							<effect type="zoom" start="104" end="100" time="140" tween="sine" easing="out" center="230,240" />
 						</animation>
 						<include content="InfoWallMovieLayout">
 							<param name="focused" value="true" />
+							<param name="hide_status" value="true" />
 						</include>
 					</control>
 				</focusedlayout>
@@ -119,6 +121,7 @@
 						<width>316</width>
 						<height>48</height>
 						<texture colordiffuse="DDFFFFFF">colors/black.png</texture>
+						<visible>$PARAM[show_label]</visible>
 					</control>
 					<control type="label">
 						<left>76</left>
@@ -129,6 +132,7 @@
 						<align>center</align>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
+						<visible>$PARAM[show_label]</visible>
 					</control>
 				</itemlayout>
 				<focusedlayout width="335" height="350">
@@ -157,6 +161,7 @@
 							<width>316</width>
 							<height>48</height>
 							<texture colordiffuse="DDFFFFFF">colors/black.png</texture>
+							<visible>$PARAM[show_label]</visible>
 						</control>
 						<control type="label">
 							<left>76</left>
@@ -167,6 +172,7 @@
 							<align>center</align>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
+							<visible>$PARAM[show_label]</visible>
 						</control>
 					</control>
 				</focusedlayout>

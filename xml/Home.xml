@@ -71,40 +71,54 @@
 					<control type="grouplist" id="5001">
 						<include>WidgetGroupListFindIt</include>
 						<pagecontrol>5010</pagecontrol>
-						<include content="WidgetListFindIt">
-							<param name="content_path" value="plugin://plugin.video.findit/?action=discover&amp;type=movie" />
-							<param name="widget_header" value="Featured Movie Lists" />
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_continue&amp;type=movie&amp;limit=20" />
+							<param name="widget_header" value="Continue Watching" />
 							<param name="widget_target" value="videos" />
 							<param name="list_id" value="5100" />
-							<param name="widget_limit" value="30" />
 						</include>
-						<include content="WidgetListFindIt">
-							<param name="content_path" value="plugin://plugin.video.findit/?action=genres&amp;type=movie" />
-							<param name="widget_header" value="Movie Genres" />
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_recent&amp;type=movie&amp;limit=20" />
+							<param name="widget_header" value="Recently Viewed" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="5150" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=trending&amp;limit=20" />
+							<param name="widget_header" value="Trending Movies" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="5200" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=popular&amp;limit=20" />
+							<param name="widget_header" value="Popular Movies" />
 							<param name="widget_target" value="videos" />
 							<param name="list_id" value="5300" />
-							<param name="widget_limit" value="30" />
 						</include>
-						<include content="WidgetListFindIt">
-							<param name="content_path" value="plugin://plugin.video.findit/?action=years&amp;type=movie" />
-							<param name="widget_header" value="Movies by Year" />
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=anticipated&amp;limit=20" />
+							<param name="widget_header" value="Most Anticipated" />
 							<param name="widget_target" value="videos" />
 							<param name="list_id" value="5400" />
-							<param name="widget_limit" value="30" />
 						</include>
-						<include content="WidgetListFindIt">
-							<param name="content_path" value="plugin://plugin.video.findit/?action=providers&amp;type=movie" />
-							<param name="widget_header" value="Movie Providers" />
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=recommendations&amp;limit=20" />
+							<param name="widget_header" value="Recommended for You" />
 							<param name="widget_target" value="videos" />
 							<param name="list_id" value="5500" />
-							<param name="widget_limit" value="30" />
 						</include>
-						<include content="WidgetListFindIt">
-							<param name="content_path" value="plugin://plugin.video.findit/?action=all_catalogs&amp;type=movie" />
-							<param name="widget_header" value="All Movie Catalogues" />
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=new&amp;limit=20" />
+							<param name="widget_header" value="New Releases" />
 							<param name="widget_target" value="videos" />
 							<param name="list_id" value="5600" />
-							<param name="widget_limit" value="40" />
+						</include>
+						<include content="WidgetListFindIt">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=media_root&amp;type=movie" />
+							<param name="widget_header" value="Browse Movies" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="5700" />
+							<param name="widget_limit" value="20" />
 						</include>
 					</control>
 					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
@@ -119,33 +133,54 @@
 					<control type="grouplist" id="6001">
 						<include>WidgetGroupListFindIt</include>
 						<pagecontrol>6010</pagecontrol>
-						<include content="WidgetListFindIt">
-							<param name="content_path" value="plugin://plugin.video.findit/?action=discover&amp;type=series" />
-							<param name="widget_header" value="Featured TV Lists" />
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_continue&amp;type=series&amp;limit=20" />
+							<param name="widget_header" value="Continue Watching" />
 							<param name="widget_target" value="videos" />
 							<param name="list_id" value="6100" />
-							<param name="widget_limit" value="30" />
 						</include>
-						<include content="WidgetListFindIt">
-							<param name="content_path" value="plugin://plugin.video.findit/?action=genres&amp;type=series" />
-							<param name="widget_header" value="TV Genres" />
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_recent&amp;type=series&amp;limit=20" />
+							<param name="widget_header" value="Recently Viewed Shows" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="6150" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=trending&amp;limit=20" />
+							<param name="widget_header" value="Trending TV Shows" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="6200" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=popular&amp;limit=20" />
+							<param name="widget_header" value="Popular TV Shows" />
 							<param name="widget_target" value="videos" />
 							<param name="list_id" value="6300" />
-							<param name="widget_limit" value="30" />
 						</include>
-						<include content="WidgetListFindIt">
-							<param name="content_path" value="plugin://plugin.video.findit/?action=all_catalogs&amp;type=series" />
-							<param name="widget_header" value="All TV Catalogues" />
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=recommendations&amp;limit=20" />
+							<param name="widget_header" value="Recommended TV" />
 							<param name="widget_target" value="videos" />
 							<param name="list_id" value="6400" />
-							<param name="widget_limit" value="40" />
 						</include>
-						<include content="WidgetListFindIt">
-							<param name="content_path" value="plugin://plugin.video.findit/?action=discover&amp;type=anime" />
-							<param name="widget_header" value="Featured Anime Lists" />
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=anime&amp;feed=trending&amp;limit=20" />
+							<param name="widget_header" value="Trending Anime" />
 							<param name="widget_target" value="videos" />
 							<param name="list_id" value="6500" />
-							<param name="widget_limit" value="30" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=anime&amp;feed=popular&amp;limit=20" />
+							<param name="widget_header" value="Popular Anime" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="6600" />
+						</include>
+						<include content="WidgetListFindIt">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=media_root&amp;type=series" />
+							<param name="widget_header" value="Browse TV Shows" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="6700" />
+							<param name="widget_limit" value="20" />
 						</include>
 					</control>
 					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
@@ -166,6 +201,7 @@
 							<param name="widget_target" value="videos" />
 							<param name="list_id" value="23100" />
 							<param name="widget_limit" value="10" />
+							<param name="show_label" value="true" />
 						</include>
 					</control>
 					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">

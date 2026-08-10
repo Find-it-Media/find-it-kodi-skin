@@ -38,13 +38,14 @@ class SkinContractTests(unittest.TestCase):
 
     def test_home_widgets_follow_manifest_routes(self):
         home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")
-        for media_type in ("movie", "series"):
-            for action in ("discover", "genres", "all_catalogs"):
-                route = "action={}&amp;type={}".format(action, media_type)
-                self.assertIn(route, home)
-        self.assertIn("action=years&amp;type=movie", home)
-        self.assertIn("action=providers&amp;type=movie", home)
-        self.assertIn("action=discover&amp;type=anime", home)
+        self.assertIn("action=home_continue&amp;type=movie", home)
+        self.assertIn("action=home_continue&amp;type=series", home)
+        self.assertIn("action=home_recent&amp;type=movie", home)
+        self.assertIn("action=home_recent&amp;type=series", home)
+        for media_type in ("movie", "series", "anime"):
+            self.assertIn("action=home_feed&amp;type={}".format(media_type), home)
+        for feed in ("trending", "popular", "anticipated", "recommendations", "new"):
+            self.assertIn("feed={}".format(feed), home)
 
     def test_wall_500_covers_find_it_content(self):
         wall = (ROOT / "xml" / "View_500_Wall.xml").read_text(encoding="utf-8")

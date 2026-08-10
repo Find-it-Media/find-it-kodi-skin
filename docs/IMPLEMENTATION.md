@@ -28,9 +28,11 @@ add-on.
 
 The home rail displays only Movies, TV Shows, Live TV, and Search icons.
 Accessible labels remain in list-item data for narration and diagnostics but
-are not rendered visually. Movies and TV Shows expose manifest-derived featured
-catalogues, genres, years, providers, anime, and complete catalogue collections
-as scrollable widgets. Select opens the destination, Right moves into the
+are not rendered visually. Movies and TV Shows expose manifest-derived media
+directly through Continue Watching, Recently Viewed, Trending, Popular,
+Anticipated, Recommended, New Release, and anime poster rails. Catalogue and
+filter navigation remains in the final Browse rail. Select opens the native
+information destination, Right moves into the
 active content rail, Left opens Kodi settings, and Back retains Kodi's ordinary
 window and shutdown behaviour.
 

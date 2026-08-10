@@ -17,8 +17,9 @@ the visible navigation and media experience is replaced with original Find It
 components.
 
 The first preview includes a black flat palette, a four-icon Movies / TV Shows /
-Live TV / Search home rail, manifest-driven catalogue and filter widgets, and
-square-edged wall view 500 aligned with the video add-on's default.
+Live TV / Search home rail, and direct media poster rails for resume, recent,
+trending, popular, anticipated, recommended, new-release, and anime feeds.
+Square-edged wall view 500 remains aligned with the video add-on's default.
 
 ## Build and install
 
