@@ -1,20 +1,34 @@
 # Find It for Kodi
 
-Find It is an original cinematic Kodi skin in its design and architecture
-phase. The goal is a fast, remote-first interface with near-black surfaces,
-flat components, large artwork, quiet typography, and clear focus feedback.
+Find It is an original cinematic Kodi skin with a fast, remote-first interface,
+true-black surfaces, flat components, large artwork, quiet typography, and
+clear focus feedback.
 
 The skin will complement the Find It video add-on while remaining useful for
 ordinary Kodi movies, television, music, live TV, settings, and other add-ons.
 It will not copy Netflix code, assets, logos, sounds, exact layouts, or trade
 dress.
 
-## Current status
+## Preview status
 
-This repository is a planning scaffold and is not installable yet. The first
-implementation milestone will establish a valid Kodi skin package, shared
-design tokens, navigation shell, and safe fallback screens before feature views
-are added.
+Version 0.1.0 is an installable Kodi 21 preview. It provides complete system
+window coverage through an attributed Estuary compatibility foundation while
+the visible navigation and media experience is replaced with original Find It
+components.
+
+The first preview includes a black flat palette, icon-only home rail, direct
+Find It plug-in entry, browseable Find It root widget, and square-edged wall
+view 500 aligned with the video add-on's default.
+
+## Build and install
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 tools/build_zip.py
+```
+
+Install `dist/skin.findit-0.1.0.zip` through Kodi's **Add-ons → Install from zip
+file** screen. Kodi will ask whether to switch to Find It after installation.
 
 ## Design goals
 
@@ -30,8 +44,9 @@ are added.
 Start with the [product vision](docs/VISION.md),
 [design system](docs/DESIGN_SYSTEM.md), and [delivery roadmap](docs/ROADMAP.md).
 
-## License
+## Licensing and attribution
 
-The source in this repository is available under the [MIT License](LICENSE).
-Third-party typefaces, icons, and other assets may be added only with a
-compatible redistributable license recorded beside the asset.
+The skin's XML/code foundation is licensed under
+[GNU GPL version 2](LICENSE). Inherited Estuary artwork is CC BY-SA 4.0; bundled
+font notices and complete attribution are recorded in [NOTICE.md](NOTICE.md).
+Original Find It add-on artwork retains its MIT terms.

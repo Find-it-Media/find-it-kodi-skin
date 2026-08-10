@@ -3,6 +3,9 @@
 .vscode/
 build/
 dist/
-*.xbt
 *.zip
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
 Thumbs.db
