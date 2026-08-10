@@ -188,24 +188,141 @@
 					</include>
 				</control>
 				<control type="group" id="23000">
-					<visible>String.IsEqual(Container(9000).ListItem.Property(id),search)</visible>
+					<visible>String.IsEqual(Container(9000).ListItem.Property(id),continue)</visible>
 					<include content="Visible_Right_Delayed">
-						<param name="id" value="search" />
+						<param name="id" value="continue" />
 					</include>
 					<control type="grouplist" id="23001">
 						<include>WidgetGroupListFindIt</include>
 						<pagecontrol>23010</pagecontrol>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_continue&amp;type=movie&amp;limit=20" />
+							<param name="widget_header" value="Continue Watching Movies" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="23100" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_continue&amp;type=series&amp;limit=20" />
+							<param name="widget_header" value="Continue Watching TV" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="23200" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_recent&amp;type=movie&amp;limit=20" />
+							<param name="widget_header" value="Recently Viewed Movies" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="23300" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_recent&amp;type=series&amp;limit=20" />
+							<param name="widget_header" value="Recently Viewed TV" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="23400" />
+						</include>
+					</control>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="23010" />
+					</include>
+				</control>
+				<control type="group" id="24000">
+					<visible>String.IsEqual(Container(9000).ListItem.Property(id),trending)</visible>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="trending" />
+					</include>
+					<control type="grouplist" id="24001">
+						<include>WidgetGroupListFindIt</include>
+						<pagecontrol>24010</pagecontrol>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=trending&amp;limit=20" />
+							<param name="widget_header" value="Trending Movies" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="24100" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=trending&amp;limit=20" />
+							<param name="widget_header" value="Trending TV Shows" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="24200" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=anime&amp;feed=trending&amp;limit=20" />
+							<param name="widget_header" value="Trending Anime" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="24300" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=anticipated&amp;limit=20" />
+							<param name="widget_header" value="Most Anticipated" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="24400" />
+						</include>
+					</control>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="24010" />
+					</include>
+				</control>
+				<control type="group" id="25000">
+					<visible>String.IsEqual(Container(9000).ListItem.Property(id),popular)</visible>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="popular" />
+					</include>
+					<control type="grouplist" id="25001">
+						<include>WidgetGroupListFindIt</include>
+						<pagecontrol>25010</pagecontrol>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=popular&amp;limit=20" />
+							<param name="widget_header" value="Popular Movies" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="25100" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=popular&amp;limit=20" />
+							<param name="widget_header" value="Popular TV Shows" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="25200" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=anime&amp;feed=popular&amp;limit=20" />
+							<param name="widget_header" value="Popular Anime" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="25300" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=recommendations&amp;limit=20" />
+							<param name="widget_header" value="Recommended Movies" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="25400" />
+						</include>
+						<include content="WidgetListPoster">
+							<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=recommendations&amp;limit=20" />
+							<param name="widget_header" value="Recommended TV" />
+							<param name="widget_target" value="videos" />
+							<param name="list_id" value="25500" />
+						</include>
+					</control>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="25010" />
+					</include>
+				</control>
+				<control type="group" id="27000">
+					<visible>String.IsEqual(Container(9000).ListItem.Property(id),search)</visible>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="search" />
+					</include>
+					<control type="grouplist" id="27001">
+						<include>WidgetGroupListFindIt</include>
+						<pagecontrol>27010</pagecontrol>
 						<include content="WidgetListFindIt">
 							<param name="content_path" value="plugin://plugin.video.findit/?action=search_menu" />
 							<param name="widget_header" value="Search Find It" />
 							<param name="widget_target" value="videos" />
-							<param name="list_id" value="23100" />
+							<param name="list_id" value="27100" />
 							<param name="widget_limit" value="10" />
 							<param name="show_label" value="true" />
 						</include>
 					</control>
 					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
-						<param name="scrollbar_id" value="23010" />
+						<param name="scrollbar_id" value="27010" />
 					</include>
 				</control>
 				<control type="group" id="7000">
@@ -947,9 +1064,30 @@
 							<property name="id">livetv</property>
 						</item>
 						<item>
+							<label>Continue Watching</label>
+							<onclick>SetFocus(23000)</onclick>
+							<property name="menu_id">$NUMBER[23000]</property>
+							<thumb>icons/now-playing/play.png</thumb>
+							<property name="id">continue</property>
+						</item>
+						<item>
+							<label>Trending</label>
+							<onclick>SetFocus(24000)</onclick>
+							<property name="menu_id">$NUMBER[24000]</property>
+							<thumb>icons/sidemenu/videos.png</thumb>
+							<property name="id">trending</property>
+						</item>
+						<item>
+							<label>Popular</label>
+							<onclick>SetFocus(25000)</onclick>
+							<property name="menu_id">$NUMBER[25000]</property>
+							<thumb>icons/favourites.png</thumb>
+							<property name="id">popular</property>
+						</item>
+						<item>
 							<label>Search</label>
 							<onclick>ActivateWindow(Videos,plugin://plugin.video.findit/?action=search_menu,return)</onclick>
-							<property name="menu_id">$NUMBER[23000]</property>
+							<property name="menu_id">$NUMBER[27000]</property>
 							<thumb>icons/search.png</thumb>
 							<property name="id">search</property>
 						</item>

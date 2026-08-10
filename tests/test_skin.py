@@ -31,7 +31,20 @@ class SkinContractTests(unittest.TestCase):
         self.assertIsNotNone(menu)
         self.assertEqual(menu.findall(".//control[@type='label']"), [])
         ids = [item.find("property[@name='id']").text for item in menu.findall("./content/item")]
-        self.assertEqual(ids, ["movies", "tvshows", "livetv", "search"])
+        self.assertEqual(
+            ids,
+            [
+                "movies",
+                "tvshows",
+                "livetv",
+                "continue",
+                "trending",
+                "popular",
+                "search",
+            ],
+        )
+        for menu_id in ("continue", "trending", "popular"):
+            self.assertIn("ListItem.Property(id),{})".format(menu_id), home)
         self.assertIn("action=media_root&amp;type=movie", home)
         self.assertIn("action=media_root&amp;type=series", home)
         self.assertIn("action=search_menu", home)
