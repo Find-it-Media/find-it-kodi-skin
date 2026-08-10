@@ -24,13 +24,27 @@ class SkinContractTests(unittest.TestCase):
     def test_home_is_icon_only_and_integrates_find_it(self):
         home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")
         self.assertIn("plugin://plugin.video.findit/", home)
-        self.assertIn("System.AddonIsEnabled(plugin.video.findit)", home)
         self.assertIn('include content="WidgetListFindIt"', home)
         self.assertIn('<control type="fixedlist" id="9000">', home)
         root = ElementTree.parse(ROOT / "xml" / "Home.xml").getroot()
         menu = root.find(".//control[@type='fixedlist'][@id='9000']")
         self.assertIsNotNone(menu)
         self.assertEqual(menu.findall(".//control[@type='label']"), [])
+        ids = [item.find("property[@name='id']").text for item in menu.findall("./content/item")]
+        self.assertEqual(ids, ["movies", "tvshows", "livetv", "search"])
+        self.assertIn("action=media_root&amp;type=movie", home)
+        self.assertIn("action=media_root&amp;type=series", home)
+        self.assertIn("action=search_menu", home)
+
+    def test_home_widgets_follow_manifest_routes(self):
+        home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")
+        for media_type in ("movie", "series"):
+            for action in ("discover", "genres", "all_catalogs"):
+                route = "action={}&amp;type={}".format(action, media_type)
+                self.assertIn(route, home)
+        self.assertIn("action=years&amp;type=movie", home)
+        self.assertIn("action=providers&amp;type=movie", home)
+        self.assertIn("action=discover&amp;type=anime", home)
 
     def test_wall_500_covers_find_it_content(self):
         wall = (ROOT / "xml" / "View_500_Wall.xml").read_text(encoding="utf-8")

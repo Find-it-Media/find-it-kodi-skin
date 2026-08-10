@@ -16,9 +16,9 @@ window coverage through an attributed Estuary compatibility foundation while
 the visible navigation and media experience is replaced with original Find It
 components.
 
-The first preview includes a black flat palette, icon-only home rail, direct
-Find It plug-in entry, browseable Find It root widget, and square-edged wall
-view 500 aligned with the video add-on's default.
+The first preview includes a black flat palette, a four-icon Movies / TV Shows /
+Live TV / Search home rail, manifest-driven catalogue and filter widgets, and
+square-edged wall view 500 aligned with the video add-on's default.
 
 ## Build and install
 
