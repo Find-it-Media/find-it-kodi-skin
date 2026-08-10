@@ -47,7 +47,7 @@ class SkinContractTests(unittest.TestCase):
         shelves += home_group.findall(".//include[@content='FindItLandscapeShelf']")
         self.assertEqual(len(shelves), 10)
         components = (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8")
-        for include_name in ("FindItHero", "FindItPosterShelf", "FindItLandscapeShelf"):
+        for include_name in ("FindItHero", "FindItPosterShelf", "FindItLandscapeShelf", "FindItDiscoveryShelf"):
             self.assertIn('include name="{}"'.format(include_name), components)
         self.assertIn("FEATURED PICKS", components)
         self.assertIn("LEFT / RIGHT TO BROWSE", components)
@@ -70,6 +70,31 @@ class SkinContractTests(unittest.TestCase):
         for action in ("genres", "smart", "favourites", "providers"):
             self.assertIn("action={}".format(action), home)
         self.assertIn("Addon.OpenSettings(plugin.video.findit)", home)
+
+    def test_discovery_destinations_use_permanently_labelled_cards(self):
+        root = ElementTree.parse(ROOT / "xml" / "Home.xml").getroot()
+        discovery = root.findall(".//include[@content='FindItDiscoveryShelf']")
+        headers = {node.find("param[@name='header']").attrib["value"] for node in discovery}
+        self.assertEqual(
+            headers,
+            {
+                "Browse TV Collections",
+                "Browse Movie Collections",
+                "Movie Genres",
+                "TV Genres",
+                "Smart Picks",
+                "Favourites",
+                "Providers",
+            },
+        )
+        components = (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8")
+        self.assertIn("FindItDiscoveryArtVar", components)
+        include = ElementTree.parse(ROOT / "xml" / "Includes_FindIt.xml").getroot().find(
+            "./include[@name='FindItDiscoveryShelf']"
+        )
+        self.assertIsNotNone(include)
+        labels = include.findall(".//itemlayout//control[@type='label']")
+        self.assertTrue(any(label.findtext("label") == "$INFO[ListItem.Label]" for label in labels))
 
     def test_wall_500_covers_find_it_content(self):
         wall = (ROOT / "xml" / "View_500_Wall.xml").read_text(encoding="utf-8")

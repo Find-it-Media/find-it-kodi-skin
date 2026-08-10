@@ -14,6 +14,9 @@
   Refresh, context-menu, progress, and cast controls.
 - Added accent-coloured watch-progress bars to landscape and Continue Watching
   cards.
+- Added dedicated discovery cards for genres, collections, smart picks,
+  favourites, and providers, with permanent titles and resilient artwork
+  fallbacks instead of ambiguous media-card labels.
 - Added ten Home shelves and dedicated Shows, Movies, Lists, and Settings
   compositions backed by reusable hero, poster, and landscape includes.
 - Replaced the blue palette and glossy branding with obsidian, crimson, white,

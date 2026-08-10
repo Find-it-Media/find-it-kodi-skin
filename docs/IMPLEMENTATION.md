@@ -34,10 +34,10 @@ genre, Smart Pick, favourite, and provider entry points; Settings exposes skin,
 add-on, and Kodi controls without media clutter.
 
 `Includes_FindIt.xml` owns the reusable hero, poster shelf, landscape shelf,
-section scroller, and transition components. `Home.xml` supplies only section
-composition, content paths, labels, IDs, and navigation order. Select on media
-opens its native information destination, while Back retains Kodi's ordinary
-window behaviour.
+permanently labelled discovery shelf, section scroller, and transition
+components. `Home.xml` supplies only section composition, content paths,
+labels, IDs, and navigation order. Select on media opens its native information
+destination, while Back retains Kodi's ordinary window behaviour.
 
 Media browsing retains Kodi's standard context and information actions. View
 500 is available for movies, shows, seasons, episodes, videos, add-ons,
