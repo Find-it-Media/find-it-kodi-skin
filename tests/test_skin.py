@@ -82,6 +82,19 @@ class SkinContractTests(unittest.TestCase):
         self.assertEqual(values["button_focus"], "FFE50914")
         self.assertEqual(values["findit_crimson"], "FFE50914")
 
+    def test_media_shelves_use_restrained_focus_lines(self):
+        root = ElementTree.parse(ROOT / "xml" / "Includes_FindIt.xml").getroot()
+        expected = {"FindItPosterShelf": ("188", "3"), "FindItLandscapeShelf": ("326", "3")}
+        for name, dimensions in expected.items():
+            include = root.find("./include[@name='{}']".format(name))
+            self.assertIsNotNone(include)
+            accents = []
+            for image in include.findall(".//focusedlayout//control[@type='image']"):
+                texture = image.find("texture")
+                if texture is not None and texture.attrib.get("colordiffuse") == "findit_crimson":
+                    accents.append((image.findtext("width"), image.findtext("height")))
+            self.assertEqual(accents, [dimensions])
+
     def test_package_has_one_root_and_no_development_files(self):
         with tempfile.TemporaryDirectory() as directory:
             output = build(Path(directory))

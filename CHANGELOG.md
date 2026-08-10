@@ -11,7 +11,9 @@
   compositions backed by reusable hero, poster, and landscape includes.
 - Replaced the blue palette and glossy branding with obsidian, crimson, white,
   and muted silver tokens plus original Find It hero and compact-mark assets.
-- Expanded the skin contract to nine passing tests.
+- Softened poster and landscape focus from heavy crimson frames to subtle lift,
+  full-bright artwork, and a three-pixel crimson baseline.
+- Expanded the skin contract to ten passing tests.
 
 ## 0.1.0 - 2026-08-10
 
