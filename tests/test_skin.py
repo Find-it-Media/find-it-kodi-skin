@@ -49,6 +49,9 @@ class SkinContractTests(unittest.TestCase):
         components = (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8")
         for include_name in ("FindItHero", "FindItPosterShelf", "FindItLandscapeShelf"):
             self.assertIn('include name="{}"'.format(include_name), components)
+        self.assertIn("FEATURED PICKS", components)
+        self.assertIn("LEFT / RIGHT TO BROWSE", components)
+        self.assertIn("CurrentItem", components)
 
     def test_home_widgets_follow_manifest_routes(self):
         home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")

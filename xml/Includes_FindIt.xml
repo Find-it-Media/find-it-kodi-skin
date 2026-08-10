@@ -51,7 +51,7 @@
 					<height>34</height>
 					<font>font_findit_meta</font>
 					<textcolor>$VAR[FindItAccentColorVar]</textcolor>
-					<label>FIND IT SPOTLIGHT</label>
+					<label>FIND IT SPOTLIGHT  •  $INFO[Container($PARAM[list_id]).CurrentItem] OF $INFO[Container($PARAM[list_id]).NumItems]</label>
 				</control>
 				<control type="label">
 					<left>42</left>
@@ -100,42 +100,65 @@
 					<aligny>center</aligny>
 					<label>MORE INFO</label>
 				</control>
+				<control type="image">
+					<left>778</left><top>342</top><width>962</width><height>118</height>
+					<texture colordiffuse="F2101113">colors/white.png</texture>
+				</control>
+				<control type="label">
+					<left>798</left><top>314</top><width>620</width><height>30</height>
+					<font>font20_title</font><textcolor>white</textcolor>
+					<label>FEATURED PICKS</label>
+				</control>
+				<control type="label">
+					<right>42</right><top>314</top><width>320</width><height>30</height>
+					<font>font20_title</font><textcolor>findit_muted</textcolor><align>right</align>
+					<label>LEFT / RIGHT TO BROWSE</label>
+				</control>
 				<control type="panel" id="$PARAM[list_id]">
-					<left>1080</left>
-					<top>360</top>
-					<width>650</width>
-					<height>92</height>
+					<left>790</left>
+					<top>350</top>
+					<width>940</width>
+					<height>102</height>
 					<orientation>horizontal</orientation>
 					<scrolltime tween="sine" easing="out">180</scrolltime>
 					<onup>9000</onup>
 					<ondown condition="Integer.IsGreater(Container($PARAM[down_id]).NumItems,0) | Container($PARAM[down_id]).IsUpdating">$PARAM[down_id]</ondown>
 					<ondown condition="!Integer.IsGreater(Container($PARAM[down_id]).NumItems,0) + !Container($PARAM[down_id]).IsUpdating">$PARAM[fallback_down_id]</ondown>
-					<itemlayout width="124" height="88">
+					<itemlayout width="186" height="100">
 						<control type="image">
-							<left>6</left>
-							<top>8</top>
-							<width>108</width>
-							<height>66</height>
+							<left>4</left><top>7</top><width>178</width><height>86</height>
+							<texture colordiffuse="findit_card">colors/white.png</texture>
+						</control>
+						<control type="image">
+							<left>12</left><top>18</top><width>56</width><height>64</height>
 							<aspectratio>scale</aspectratio>
-							<texture background="true" fallback="findit-hero-v2.png">$INFO[ListItem.Art(fanart)]</texture>
-							<colordiffuse>AAFFFFFF</colordiffuse>
+							<texture background="true" fallback="findit-hero-v2.png" diffuse="findit-landscape-mask.png">$INFO[ListItem.Art(fanart)]</texture>
+							<colordiffuse>88FFFFFF</colordiffuse>
+						</control>
+						<control type="textbox">
+							<left>76</left><top>17</top><width>96</width><height>60</height>
+							<font>font20_title</font><textcolor>findit_muted</textcolor><aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout width="124" height="88">
+					<focusedlayout width="186" height="100">
 						<control type="image">
-							<left>1</left>
-							<top>3</top>
-							<width>118</width>
-							<height>76</height>
+							<left>4</left><top>7</top><width>178</width><height>86</height>
+							<texture colordiffuse="findit_card">colors/white.png</texture>
+						</control>
+						<control type="image">
+							<left>4</left><top>7</top><width>4</width><height>86</height>
 							<texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture>
 						</control>
 						<control type="image">
-							<left>5</left>
-							<top>7</top>
-							<width>110</width>
-							<height>68</height>
+							<left>12</left><top>18</top><width>56</width><height>64</height>
 							<aspectratio>scale</aspectratio>
-							<texture background="true" fallback="findit-hero-v2.png">$INFO[ListItem.Art(fanart)]</texture>
+							<texture background="true" fallback="findit-hero-v2.png" diffuse="findit-landscape-mask.png">$INFO[ListItem.Art(fanart)]</texture>
+						</control>
+						<control type="textbox">
+							<left>76</left><top>17</top><width>96</width><height>60</height>
+							<font>font20_title</font><textcolor>white</textcolor><aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</focusedlayout>
 					<content target="videos" limit="5">$PARAM[content_path]</content>

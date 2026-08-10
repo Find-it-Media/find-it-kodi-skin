@@ -7,6 +7,8 @@
   navigation plus compact search and settings utilities.
 - Added a real five-item fanart spotlight with title, rating, genres, plot,
   indicators, and a clear information action.
+- Reworked the ambiguous floating spotlight thumbnails into a solid editorial
+  dock with readable titles, active position, and remote browsing guidance.
 - Added ten Home shelves and dedicated Shows, Movies, Lists, and Settings
   compositions backed by reusable hero, poster, and landscape includes.
 - Replaced the blue palette and glossy branding with obsidian, crimson, white,
