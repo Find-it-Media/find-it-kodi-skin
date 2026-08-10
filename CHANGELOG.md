@@ -15,8 +15,8 @@
   full-bright artwork, and a three-pixel crimson baseline.
 - Made focused titles, brightness, and accent lines belong only to the active
   shelf so previously selected rows return to clean artwork.
-- Added rounded poster and landscape corners, with square cards available as
-  an appearance option.
+- Added rounded poster and landscape corners across shelves and the folder
+  wall, with square cards available as an appearance option.
 - Added a dedicated Find It settings category for accent colour, compact
   nine-across shelves, focused titles, reduced motion, spotlight plot, and
   restoring recommended defaults.

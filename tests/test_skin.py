@@ -70,9 +70,12 @@ class SkinContractTests(unittest.TestCase):
 
     def test_wall_500_covers_find_it_content(self):
         wall = (ROOT / "xml" / "View_500_Wall.xml").read_text(encoding="utf-8")
+        info_wall = (ROOT / "xml" / "View_54_InfoWall.xml").read_text(encoding="utf-8")
         self.assertIn('<control type="panel" id="500">', wall)
         for content in ("movies", "tvshows", "seasons", "episodes", "videos", "addons", "favourites"):
             self.assertIn("Container.Content({})".format(content), wall)
+        self.assertIn('diffuse="findit-poster-mask.png"', info_wall)
+        self.assertIn("findit_square_cards", info_wall)
 
     def test_obsidian_crimson_palette(self):
         colors = ElementTree.parse(ROOT / "colors" / "defaults.xml").getroot()
