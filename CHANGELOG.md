@@ -9,6 +9,11 @@
   indicators, and a clear information action.
 - Reworked the ambiguous floating spotlight thumbnails into a solid editorial
   dock with readable titles, active position, and remote browsing guidance.
+- Rebuilt video information as an original full-screen cinematic Find It
+  experience while retaining Kodi-native Play, Browse, Trailer, Artwork,
+  Refresh, context-menu, progress, and cast controls.
+- Added accent-coloured watch-progress bars to landscape and Continue Watching
+  cards.
 - Added ten Home shelves and dedicated Shows, Movies, Lists, and Settings
   compositions backed by reusable hero, poster, and landscape includes.
 - Replaced the blue palette and glossy branding with obsidian, crimson, white,
@@ -22,7 +27,7 @@
 - Added a dedicated Find It settings category for accent colour, compact
   nine-across shelves, focused titles, reduced motion, spotlight plot, and
   restoring recommended defaults.
-- Expanded the skin contract to eleven passing tests.
+- Expanded the skin contract to twelve passing tests.
 
 ## 0.1.0 - 2026-08-10
 

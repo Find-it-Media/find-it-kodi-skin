@@ -323,6 +323,13 @@
 					<ondown condition="!Integer.IsGreater(Container($PARAM[down_id]).NumItems,0) + !Container($PARAM[down_id]).IsUpdating">$PARAM[down_fallback_id]</ondown>
 					<itemlayout width="350" height="230">
 						<include content="FindItLandscapeArt"><param name="colordiffuse" value="DDFFFFFF"/></include>
+						<control type="progress">
+							<left>8</left><top>181</top><width>326</width><height>8</height>
+							<texturebg colordiffuse="99000000">colors/white.png</texturebg>
+							<midtexture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</midtexture>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+						</control>
 					</itemlayout>
 					<focusedlayout width="350" height="230">
 						<control type="group">
@@ -330,6 +337,13 @@
 							<animation effect="zoom" start="103" end="100" time="120" tween="sine" easing="out" center="170,100" condition="!Skin.HasSetting(findit_reduce_motion)">UnFocus</animation>
 							<include content="FindItLandscapeArt"><param name="colordiffuse" value="DDFFFFFF"/></include>
 							<include content="FindItLandscapeArt"><param name="visible" value="Control.HasFocus($PARAM[list_id])"/></include>
+							<control type="progress">
+								<left>8</left><top>181</top><width>326</width><height>8</height>
+								<texturebg colordiffuse="99000000">colors/white.png</texturebg>
+								<midtexture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</midtexture>
+								<info>ListItem.PercentPlayed</info>
+								<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+							</control>
 							<control type="image">
 								<left>8</left>
 								<top>189</top>

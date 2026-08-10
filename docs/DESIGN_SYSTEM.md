@@ -70,6 +70,10 @@ low-performance settings that remove scaling and fanart crossfades.
 Each component needs focused, unfocused, disabled, unavailable-art, and long-
 label states before it is reused broadly.
 
+Video information is a full-screen continuation of browsing rather than a
+detached utility dialog. Backdrop, poster, title, metadata, plot, progress and
+actions share one hierarchy; native Kodi action IDs remain the behaviour layer.
+
 The spotlight carousel uses a visually separate editorial dock. Every preview
 must name the item and show a clear active state; artwork-only thumbnails are
 not sufficient navigation at television distance.

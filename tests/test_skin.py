@@ -100,6 +100,7 @@ class SkinContractTests(unittest.TestCase):
                 if texture is not None and texture.attrib.get("colordiffuse") == "$VAR[FindItAccentColorVar]":
                     accents.append((image.findtext("width"), image.findtext("height")))
             self.assertEqual(accents, [dimensions])
+        self.assertIn("ListItem.PercentPlayed", (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8"))
 
     def test_find_it_personalisation_is_exposed_and_focus_owned(self):
         components = (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8")
@@ -116,6 +117,15 @@ class SkinContractTests(unittest.TestCase):
             "findit_hide_hero_plot",
         ):
             self.assertIn(setting, settings)
+
+    def test_video_info_is_cinematic_and_preserves_native_actions(self):
+        root = ElementTree.parse(ROOT / "xml" / "DialogVideoInfo.xml").getroot()
+        dialog = (ROOT / "xml" / "DialogVideoInfo.xml").read_text(encoding="utf-8")
+        self.assertIn("FIND IT  /  DETAILS", dialog)
+        self.assertIn("CAST &amp; COLLECTION", dialog)
+        self.assertIn("findit-poster-mask.png", dialog)
+        for control_id in ("8", "11", "10", "6", "50"):
+            self.assertIsNotNone(root.find(".//control[@id='{}']".format(control_id)))
 
     def test_package_has_one_root_and_no_development_files(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -38,6 +38,8 @@ file** screen. Kodi will ask whether to switch to Find It after installation.
 - Cinematic artwork without sacrificing title and focus legibility.
 - A small component system instead of one-off XML per screen.
 - Consistent poster walls, horizontal rails, detail views, and episode rows.
+- A full-screen cinematic information experience with native playback actions,
+  progress, backdrop, poster, plot, and cast presentation.
 - A dedicated Find It settings page with four accent choices, comfortable or
   compact poster density, square or rounded media, title visibility, and a
   reduced-motion option.
