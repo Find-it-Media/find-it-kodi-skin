@@ -1,0 +1,68 @@
+# Design system
+
+These are initial tokens for prototyping. They should be implemented centrally
+through Kodi colour, variable, and include files rather than repeated literals.
+
+## Colour
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `surface.base` | `#FF050608` | Primary background |
+| `surface.raised` | `#FF101217` | Cards, trays, and dialogs |
+| `surface.focus` | `#FF1A1E25` | Focused dark surface |
+| `text.primary` | `#FFF4F6F8` | Titles and active labels |
+| `text.secondary` | `#FFA7AFBA` | Metadata and helper text |
+| `text.disabled` | `#FF626A75` | Unavailable controls |
+| `accent.primary` | `#FF35D0E8` | Find It focus accent |
+| `state.success` | `#FF50C878` | Completed and available |
+| `state.warning` | `#FFF0B44D` | Warnings and partial state |
+| `state.danger` | `#FFE45B5B` | Destructive or failed state |
+
+Prefer solid surfaces. Use a single restrained dark scrim only when required
+for text over fanart; do not use decorative gradients or glass effects.
+
+## Spacing and geometry
+
+Use an 8-pixel base grid at 1920x1080. Standard steps are 8, 16, 24, 32, 48,
+64, and 96 pixels. Primary safe margins begin at 72 pixels horizontally and 54
+pixels vertically. Corners are subtle: 0 to 8 pixels, never pill-shaped by
+default.
+
+Focused posters may scale by roughly 4 percent when this does not disrupt the
+row. Every focus treatment also needs a high-contrast border or luminance shift.
+
+## Typography
+
+Start with a highly legible redistributable sans-serif family with regular,
+medium, and bold weights. Bundle it only after its license is recorded. Define
+a compact scale for caption, metadata, body, row heading, title, and hero title;
+avoid arbitrary font sizes in window XML.
+
+Plots should use comfortable line spacing and a limited measure. Do not use
+all-caps for long text. Marquees are a last resort and should start only after a
+short delay.
+
+## Motion
+
+Focus and tray transitions should normally complete within 120–180 ms. Page
+changes may use a restrained 180–240 ms fade. Provide reduced-motion and
+low-performance settings that remove scaling and fanart crossfades.
+
+## Core components
+
+- Navigation rail
+- Page title and breadcrumb
+- Poster card and landscape card
+- Horizontal content rail
+- Poster wall/grid
+- Metadata strip
+- Progress bar and watched state
+- Primary/secondary action row
+- Information panel
+- Episode row
+- Dialog sheet
+- Empty, loading, and error states
+- Toast/notification presentation
+
+Each component needs focused, unfocused, disabled, unavailable-art, and long-
+label states before it is reused broadly.
