@@ -1,7 +1,7 @@
 # Find It Skin for Kodi
 
 <p align="center">
-  <img src="media/findit.png" width="180" alt="Find It">
+  <img src="media/findit-mark-v2.png" width="180" alt="Find It">
 </p>
 
 <p align="center">
@@ -78,7 +78,7 @@ future skin releases through the same source.
 2. In Kodi 21, open **Add-ons → Install from zip file**.
 3. Select the ZIP and accept Kodi's prompt to switch skins.
 
-Version 0.2.0 is a preview intended for Kodi 21.
+Version 0.2.1 is a preview intended for Kodi 21.
 
 ## Personalise it
 

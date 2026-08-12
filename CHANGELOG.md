@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 - 2026-08-12
+
+- Removed the remaining blue/orange legacy icon and fanart duplicates.
+- Unified the README, Kodi add-on browser, and packaged skin around the flat
+  crimson Find It mark and obsidian hero artwork.
+
 ## 0.2.0 - 2026-08-10
 
 - Rebuilt Home from the ground up around the approved premium streaming brief.
