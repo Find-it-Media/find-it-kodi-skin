@@ -30,6 +30,8 @@
 - Made long spotlight titles wrap across two compact lines at word boundaries,
   removed ambiguous Settings decoration, and simplified Details navigation to
   BACK with clearer MORE OPTIONS and ARTWORK hierarchy.
+- Extended word-boundary-safe two-line titles to the media wall instead of
+  relying on Kodi's single-line mid-word ellipsis.
 - Standardised television naming across section headers as Shows rather than a
   mixture of TV and Series.
 - Refined spotlight typography for clean long titles, a deliberately bounded

@@ -18,7 +18,7 @@
 				<itemlayout width="296" height="456" condition="Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | [Container.Content(videos) + !String.Contains(Container.FolderPath,action=search_menu)]">
 					<control type="image"><left>8</left><top>8</top><width>270</width><height>390</height><aspectratio>keep</aspectratio><texture background="true" fallback="DefaultMovies.png" diffuse="findit-poster-mask.png">$VAR[FindItWallPosterVar]</texture><colordiffuse>CCFFFFFF</colordiffuse><visible>!Skin.HasSetting(findit_square_cards)</visible></control>
 					<control type="image"><left>8</left><top>8</top><width>270</width><height>390</height><aspectratio>keep</aspectratio><texture background="true" fallback="DefaultMovies.png">$VAR[FindItWallPosterVar]</texture><colordiffuse>CCFFFFFF</colordiffuse><visible>Skin.HasSetting(findit_square_cards)</visible></control>
-					<control type="label"><left>8</left><top>408</top><width>270</width><height>34</height><font>font_findit_meta</font><textcolor>findit_muted</textcolor><label>$VAR[FindItDirectoryLabelVar]</label></control>
+					<control type="textbox"><left>8</left><top>404</top><width>270</width><height>48</height><font>font20_title</font><textcolor>findit_muted</textcolor><label>$VAR[FindItDirectoryLabelVar]</label></control>
 				</itemlayout>
 				<focusedlayout width="296" height="456" condition="Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | [Container.Content(videos) + !String.Contains(Container.FolderPath,action=search_menu)]">
 					<control type="group">
@@ -27,7 +27,7 @@
 						<control type="image"><left>8</left><top>8</top><width>270</width><height>390</height><aspectratio>keep</aspectratio><texture background="true" fallback="DefaultMovies.png" diffuse="findit-poster-mask.png">$VAR[FindItWallPosterVar]</texture><visible>!Skin.HasSetting(findit_square_cards)</visible></control>
 						<control type="image"><left>8</left><top>8</top><width>270</width><height>390</height><aspectratio>keep</aspectratio><texture background="true" fallback="DefaultMovies.png">$VAR[FindItWallPosterVar]</texture><visible>Skin.HasSetting(findit_square_cards)</visible></control>
 						<control type="image"><left>8</left><top>400</top><width>270</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture></control>
-						<control type="label"><left>8</left><top>412</top><width>270</width><height>34</height><font>font_findit_meta</font><textcolor>white</textcolor><label>$VAR[FindItDirectoryLabelVar]</label><scroll>true</scroll></control>
+						<control type="textbox"><left>8</left><top>408</top><width>270</width><height>48</height><font>font20_title</font><textcolor>white</textcolor><label>$VAR[FindItDirectoryLabelVar]</label></control>
 					</control>
 				</focusedlayout>
 

@@ -162,6 +162,7 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn('<left>72</left><top>124</top><width>1776</width>', wall)
         self.assertIn('diffuse="findit-poster-mask.png"', wall)
         self.assertIn('diffuse="findit-landscape-mask.png"', wall)
+        self.assertIn('<control type="textbox"><left>8</left><top>404</top>', wall)
         self.assertIn("FindItDirectoryThumbVar", wall)
         self.assertIn("FindItDirectoryLabelVar", variables)
         self.assertIn("FindItWallPosterVar", variables)
