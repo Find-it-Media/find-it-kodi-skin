@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Find-it-Media/find-it-kodi-skin/releases/latest">Download latest preview</a>
+  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.0.zip"><strong>Install the Find It repository</strong></a>
+  · <a href="https://github.com/Find-it-Media/find-it-kodi-skin/releases/latest">Direct skin ZIP</a>
   · <a href="docs/DESIGN_SYSTEM.md">Design system</a>
   · <a href="docs/ROADMAP.md">Roadmap</a>
   · <a href="https://github.com/Find-it-Media/find-it-kodi-skin/issues">Get help</a>
@@ -67,7 +68,8 @@ Install the Find It repository ZIP once, then choose **Install from repository
 → Find It Repository → Look and feel → Skin → Find It**. Kodi can discover
 future skin releases through the same source.
 
-Repository: <https://github.com/Find-it-Media/find-it-kodi-repository>
+**[Download the Find It Repository ZIP](https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.0.zip)**
+· [View its source and verification details](https://github.com/Find-it-Media/find-it-kodi-repository)
 
 ### Direct ZIP
 
