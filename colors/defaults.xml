@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+	<color name="primary_background">FF101113</color>
+	<color name="secondary_background">00000000</color>
+	<color name="dialog_tint">FF101113</color>
+	<color name="background">FF141414</color>
+	<color name="bg_image">FF141414</color>
+	<color name="bg_overlay">50000000</color>
+	<color name="black">FF000000</color>
+	<color name="white">FFFFFFFF</color>
+	<color name="grey">FFB3B3B3</color>
+	<color name="blue">FF7ACAFE</color>
+	<color name="red">FFE50914</color>
+	<color name="button_focus">FFE50914</color>
+	<color name="button_alt_focus">80E50914</color>
+	<color name="findit_obsidian">FF141414</color>
+	<color name="findit_panel">FF101113</color>
+	<color name="findit_card">FF18191D</color>
+	<color name="findit_crimson">FFE50914</color>
+	<color name="findit_muted">FFB3B3B3</color>
+	<color name="text_shadow">22000000</color>
+	<color name="border_alpha">60FFFFFF</color>
+	<color name="disabled">40FFFFFF</color>
+	<color name="selected">FFFFFFFF</color>
+	<color name="invalid">FFFF0000</color>
+</colors>

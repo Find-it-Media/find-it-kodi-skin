@@ -1,0 +1,37 @@
+name: Validate skin
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Validate skin contract
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build deterministic Kodi archive
+        run: |
+          python3 tools/build_zip.py
+          unzip -t dist/skin.findit-*.zip
+
+      - name: Upload installable preview
+        uses: actions/upload-artifact@v6
+        with:
+          name: skin.findit-preview
+          path: dist/skin.findit-*.zip
+          if-no-files-found: error

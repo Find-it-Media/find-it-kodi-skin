@@ -12,6 +12,10 @@ large cinematic imagery, fast horizontal browsing, and minimal chrome. The
 result must have its own Find It identity rather than reproducing a particular
 commercial service.
 
+The primary composition is a branded horizontal menu, one cinematic spotlight,
+and vertically stacked content shelves. Home is broad; Shows and Movies are
+media-specific; Lists is curated and modular; Settings is deliberately quiet.
+
 ## Experience principles
 
 1. **Focus is the interface.** Focused controls change scale, border, contrast,
