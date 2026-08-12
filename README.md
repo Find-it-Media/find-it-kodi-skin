@@ -1,75 +1,126 @@
-# Find It for Kodi
+# Find It Skin for Kodi
 
-Find It is an original cinematic Kodi skin with a fast, remote-first interface,
-obsidian surfaces, restrained crimson branding, large artwork, quiet
-typography, and clear focus feedback.
+<p align="center">
+  <img src="media/findit.png" width="180" alt="Find It">
+</p>
 
-The skin will complement the Find It video add-on while remaining useful for
-ordinary Kodi movies, television, music, live TV, settings, and other add-ons.
-It will not copy Netflix code, assets, logos, sounds, exact layouts, or trade
-dress.
+<p align="center">
+  <strong>A cinematic, remote-first Kodi interface built for the sofa.</strong><br>
+  Obsidian surfaces, restrained crimson focus, clean artwork and useful context
+  without the visual noise of a desktop UI.
+</p>
 
-## Preview status
+<p align="center">
+  <a href="https://github.com/Find-it-Media/find-it-kodi-skin/releases/latest">Download latest preview</a>
+  · <a href="docs/DESIGN_SYSTEM.md">Design system</a>
+  · <a href="docs/ROADMAP.md">Roadmap</a>
+  · <a href="https://github.com/Find-it-Media/find-it-kodi-skin/issues">Get help</a>
+</p>
 
-Version 0.2.0 is an installable Kodi 21 preview. It provides complete system
-window coverage through an attributed Estuary compatibility foundation while
-the visible navigation and media experience is replaced with original Find It
-components.
+![Find It home](docs/screenshots/01-home.png)
 
-The current preview is a ground-up home redesign with a Home / Shows / Movies /
-Lists / Settings top menu, a five-item cinematic spotlight, ten reusable Home
-shelves, dedicated section layouts, utility search and native power actions, and
-rounded poster or landscape cards with active-shelf metadata below the artwork. Wall view
-500 remains aligned with the video add-on's default.
+## Designed as one coherent experience
 
-## Current interface
+Find It replaces Kodi's visible browsing experience with an original streaming
+interface while retaining complete Kodi 21 system-window coverage through an
+attributed Estuary compatibility foundation.
 
-| Home | Shows |
+- Home, Shows, Movies, Lists and Settings navigation.
+- Five-item cinematic spotlight with word-safe long titles.
+- Ten reusable manifest-aware Home shelves.
+- Rounded poster and landscape cards with restrained focus lift.
+- Six-across media walls and branded Search destinations.
+- Full-screen details with native Play, options and artwork actions.
+- Live style preview and configurable accent, density and motion.
+- Search and power utilities with deterministic remote navigation.
+- Accessible contrast, artwork fallbacks and 1080p/4K scaling.
+
+The skin complements `plugin.video.findit`, but remains a normal Kodi skin for
+local movies, television, music, live TV, settings and other add-ons.
+
+## The interface
+
+| Shows | Movies |
 | --- | --- |
-| ![Find It Home](docs/screenshots/01-home.png) | ![Find It Shows](docs/screenshots/02-shows.png) |
-| Movies | Lists |
-| ![Find It Movies](docs/screenshots/03-movies.png) | ![Find It Lists](docs/screenshots/04-lists.png) |
-| Settings | Details |
-| ![Find It Settings](docs/screenshots/05-settings.png) | ![Find It Details](docs/screenshots/06-details.png) |
+| ![Shows](docs/screenshots/02-shows.png) | ![Movies](docs/screenshots/03-movies.png) |
+
+| Lists | Settings |
+| --- | --- |
+| ![Lists](docs/screenshots/04-lists.png) | ![Settings](docs/screenshots/05-settings.png) |
+
 | Search | Media wall |
-| ![Find It Search](docs/screenshots/07-search.png) | ![Find It Media Wall](docs/screenshots/08-media-wall.png) |
+| --- | --- |
+| ![Search](docs/screenshots/07-search.png) | ![Media wall](docs/screenshots/08-media-wall.png) |
 
-Screenshots are captured at 2560×1440 from the current Kodi preview and are
-kept as review documentation; they are intentionally excluded from the
-installable add-on archive.
+| Cinematic details |
+| --- |
+| ![Details](docs/screenshots/06-details.png) |
 
-## Build and install
+Screenshots are captured at 2560×1440 from Kodi and are excluded from the
+installable archive.
+
+## Install
+
+### Recommended: Find It repository
+
+Install the Find It repository ZIP once, then choose **Install from repository
+→ Find It Repository → Look and feel → Skin → Find It**. Kodi can discover
+future skin releases through the same source.
+
+Repository: <https://github.com/Find-it-Media/find-it-kodi-repository>
+
+### Direct ZIP
+
+1. Download `skin.findit-0.2.0.zip` from the
+   [latest release](https://github.com/Find-it-Media/find-it-kodi-skin/releases/latest).
+2. In Kodi 21, open **Add-ons → Install from zip file**.
+3. Select the ZIP and accept Kodi's prompt to switch skins.
+
+Version 0.2.0 is a preview intended for Kodi 21.
+
+## Personalise it
+
+Open the Find It Settings destination or Kodi's skin settings:
+
+- Crimson, white, blue or amber accent.
+- Comfortable or compact poster density.
+- Rounded or square media corners.
+- Focused titles on or off.
+- Subtle focus motion or reduced motion.
+- Spotlight plot visibility.
+
+The live preview demonstrates the selected colour, media shape and remote focus
+treatment before you return to browsing.
+
+## Intentional navigation system
+
+The UI uses three related header tiers:
+
+1. **Home surfaces** carry global Home / Shows / Movies / Lists / Settings nav.
+2. **Search and media directories** carry a focused title, item count and an
+   explicit Back card.
+3. **Details** carries the same Find It lockup with one unambiguous Back action.
+
+That keeps focused tasks quiet without making them feel like a different app.
+
+## Build and verify
 
 ```bash
 python3 -m unittest discover -s tests -v
 python3 tools/build_zip.py
+unzip -t dist/skin.findit-0.2.0.zip
 ```
 
-Install `dist/skin.findit-0.2.0.zip` through Kodi's **Add-ons → Install from zip
-file** screen. Kodi will ask whether to switch to Find It after installation.
+Start with the [vision](docs/VISION.md), [design system](docs/DESIGN_SYSTEM.md),
+[implementation guide](docs/IMPLEMENTATION.md), [roadmap](docs/ROADMAP.md) and
+[changelog](CHANGELOG.md).
 
-## Design goals
+## Original work and attribution
 
-- Remote control first, with deterministic directional navigation.
-- Cinematic artwork without sacrificing title and focus legibility.
-- A small component system instead of one-off XML per screen.
-- Consistent poster walls, horizontal rails, detail views, and episode rows.
-- A full-screen cinematic information experience with native playback actions,
-  progress, backdrop, poster, plot, and cast presentation.
-- A dedicated Find It settings page with four accent choices, comfortable or
-  compact poster density, square or rounded media, title visibility, and a
-  reduced-motion option.
-- Smooth performance on modest Kodi hardware at both 1080p and 4K.
-- Accessible contrast, scalable type, reduced-motion options, and useful
-  missing-art fallbacks.
-- Optional Find It add-on shortcuts with graceful absence handling.
+This project does not copy Netflix code, assets, logos, sounds, exact layouts or
+trade dress. “Streaming-style” means a clear 10-foot interface with horizontal
+rails and immediate focus feedback.
 
-Start with the [product vision](docs/VISION.md),
-[design system](docs/DESIGN_SYSTEM.md), and [delivery roadmap](docs/ROADMAP.md).
-
-## Licensing and attribution
-
-The skin's XML/code foundation is licensed under
-[GNU GPL version 2](LICENSE). Inherited Estuary artwork is CC BY-SA 4.0; bundled
-font notices and complete attribution are recorded in [NOTICE.md](NOTICE.md).
-Original Find It add-on artwork retains its MIT terms.
+The XML/code foundation is licensed under [GPL-2.0](LICENSE). Inherited Estuary
+artwork is CC BY-SA 4.0; bundled fonts and full attribution are recorded in
+[NOTICE.md](NOTICE.md). Original Find It artwork retains its stated terms.
