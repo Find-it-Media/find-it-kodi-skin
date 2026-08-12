@@ -162,6 +162,12 @@
 			<style>bold</style>
 		</font>
 		<font>
+			<name>font_findit_hero_compact</name>
+			<filename>NotoSans-Bold.ttf</filename>
+			<size>46</size>
+			<style>bold</style>
+		</font>
+		<font>
 			<name>font_findit_shelf</name>
 			<filename>NotoSans-Bold.ttf</filename>
 			<size>30</size>

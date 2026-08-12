@@ -84,11 +84,12 @@ class SkinContractTests(unittest.TestCase):
         )
         title = next(
             control
-            for control in hero.findall(".//control[@type='label']")
-            if control.findtext("font") == "font_findit_hero"
+            for control in hero.findall(".//control[@type='textbox']")
+            if control.findtext("font") == "font_findit_hero_compact"
         )
         self.assertIsNone(title.find("scroll"))
         self.assertEqual(title.findtext("width"), "730")
+        self.assertEqual(title.findtext("height"), "108")
         featured_panel = hero.find(".//control[@type='panel']")
         self.assertEqual(featured_panel.find("itemlayout").attrib["width"], "226")
         self.assertEqual(featured_panel.findtext("width"), "904")
@@ -153,12 +154,26 @@ class SkinContractTests(unittest.TestCase):
 
     def test_wall_500_covers_find_it_content(self):
         wall = (ROOT / "xml" / "View_500_Wall.xml").read_text(encoding="utf-8")
-        info_wall = (ROOT / "xml" / "View_54_InfoWall.xml").read_text(encoding="utf-8")
+        navigation = (ROOT / "xml" / "MyVideoNav.xml").read_text(encoding="utf-8")
+        variables = (ROOT / "xml" / "Variables.xml").read_text(encoding="utf-8")
         self.assertIn('<control type="panel" id="500">', wall)
         for content in ("movies", "tvshows", "seasons", "episodes", "videos", "addons", "favourites"):
             self.assertIn("Container.Content({})".format(content), wall)
-        self.assertIn('diffuse="findit-poster-mask.png"', info_wall)
-        self.assertIn("findit_square_cards", info_wall)
+        self.assertIn('<left>72</left><top>124</top><width>1776</width>', wall)
+        self.assertIn('diffuse="findit-poster-mask.png"', wall)
+        self.assertIn('diffuse="findit-landscape-mask.png"', wall)
+        self.assertIn("FindItDirectoryThumbVar", wall)
+        self.assertIn("FindItDirectoryLabelVar", variables)
+        self.assertIn("FindItWallPosterVar", variables)
+        self.assertIn("FindItDirectoryHeadingVar", variables)
+        self.assertIn("String.IsEqual(Container.PluginName,plugin.video.findit)", navigation)
+        self.assertIn("Find It plugin directories retain the same identity", navigation)
+
+    def test_details_actions_are_unambiguous(self):
+        details = (ROOT / "xml" / "DialogVideoInfo.xml").read_text(encoding="utf-8")
+        self.assertIn("<label>BACK</label>", details)
+        self.assertNotIn("BACK TO CLOSE", details)
+        self.assertIn("<label>MORE OPTIONS</label>", details)
 
     def test_obsidian_crimson_palette(self):
         colors = ElementTree.parse(ROOT / "colors" / "defaults.xml").getroot()

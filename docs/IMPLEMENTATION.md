@@ -51,6 +51,11 @@ shows neighbour cards, a scaled focused card, soft halo, accent baseline,
 colour swatch, and readable style chips. Both panels share a baseline, and the
 active settings row carries a persistent six-pixel accent rail.
 
+`MyVideoNav.xml` detects `plugin.video.findit` directories and substitutes the
+Find It header for generic Kodi chrome. `View_500_Wall.xml` then owns both the
+landscape Search destination state and the six-across poster/result wall, with
+route-aware headings and branded parent navigation supplied by variables.
+
 Media browsing retains Kodi's standard context and information actions. View
 500 is available for movies, shows, seasons, episodes, videos, add-ons,
 favourites, and other supported content, matching Find It's forced view ID.

@@ -37,7 +37,7 @@
 		<control type="label">
 			<right>62</right><top>42</top><width>420</width><height>42</height>
 			<font>font20_title</font><textcolor>findit_muted</textcolor><align>right</align><aligny>center</aligny>
-			<label>BACK TO CLOSE</label>
+			<label>BACK</label>
 		</control>
 
 		<!-- Poster stays secondary to the title and actions. -->
@@ -123,13 +123,13 @@
 				<width>214</width><height>64</height><font>font_findit_nav</font><align>center</align><aligny>center</aligny>
 				<texturefocus colordiffuse="FFFFFFFF">colors/white.png</texturefocus>
 				<texturenofocus colordiffuse="findit_card">colors/white.png</texturenofocus>
-				<focusedcolor>FF101113</focusedcolor><textcolor>white</textcolor><label>MORE</label>
+				<focusedcolor>FF101113</focusedcolor><textcolor>white</textcolor><label>MORE OPTIONS</label>
 				<onclick>Action(ContextMenu)</onclick>
 			</control>
 			<control type="button" id="10">
 				<width>214</width><height>64</height><font>font_findit_nav</font><align>center</align><aligny>center</aligny>
 				<texturefocus colordiffuse="FFFFFFFF">colors/white.png</texturefocus>
-				<texturenofocus colordiffuse="findit_card">colors/white.png</texturenofocus>
+				<texturenofocus colordiffuse="FF101113">colors/white.png</texturenofocus>
 				<focusedcolor>FF101113</focusedcolor><textcolor>white</textcolor><label>ARTWORK</label>
 				<visible>Control.IsEnabled(10)</visible>
 			</control>

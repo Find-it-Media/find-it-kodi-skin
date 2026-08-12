@@ -24,6 +24,12 @@
 - Turned that preview into a literal media-card demonstration with a focused
   halo, accent edge, readable colour swatch, compact style chips, shared panel
   baseline, and a visible remote-focus rail on the active settings row.
+- Replaced generic Kodi Search and media-directory chrome with a branded Find
+  It header, safe-area landscape search destinations, and a six-across poster
+  wall with clean titles, rounded media, restrained lift, and accent focus.
+- Made long spotlight titles wrap across two compact lines at word boundaries,
+  removed ambiguous Settings decoration, and simplified Details navigation to
+  BACK with clearer MORE OPTIONS and ARTWORK hierarchy.
 - Standardised television naming across section headers as Shows rather than a
   mixture of TV and Series.
 - Refined spotlight typography for clean long titles, a deliberately bounded

@@ -89,6 +89,11 @@ Video information is a full-screen continuation of browsing rather than a
 detached utility dialog. Backdrop, poster, title, metadata, plot, progress and
 actions share one hierarchy; native Kodi action IDs remain the behaviour layer.
 
+Find It plugin directories use the same 112 px branded header and 72 px safe
+area as Home. Search destinations are landscape cards; movie/show results use
+a six-across poster wall. Generic Kodi breadcrumbs, clock, sort label, back
+folder artwork, and footer chrome stay hidden on this branded surface.
+
 The spotlight carousel uses a visually separate editorial dock. Every preview
 must name the item and show a clear active state; artwork-only thumbnails are
 not sufficient navigation at television distance.

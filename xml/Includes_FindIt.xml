@@ -90,19 +90,20 @@
 					<textcolor>$VAR[FindItAccentColorVar]</textcolor>
 					<label>FIND IT SPOTLIGHT  •  $INFO[Container($PARAM[list_id]).CurrentItem] OF $INFO[Container($PARAM[list_id]).NumItems]</label>
 				</control>
-				<control type="label">
+				<!-- A two-line textbox keeps long spotlight names intact at word boundaries. -->
+				<control type="textbox">
 					<left>42</left>
-					<top>104</top>
+					<top>96</top>
 					<width>730</width>
-					<height>76</height>
-					<font>font_findit_hero</font>
+					<height>108</height>
+					<font>font_findit_hero_compact</font>
 					<textcolor>white</textcolor>
 					<aligny>center</aligny>
 					<label>$INFO[Container($PARAM[list_id]).ListItem.Label]</label>
 				</control>
 				<control type="label">
 					<left>44</left>
-					<top>202</top>
+					<top>210</top>
 					<width>650</width>
 					<height>36</height>
 					<font>font_findit_meta</font>
@@ -111,7 +112,7 @@
 				</control>
 				<control type="textbox">
 					<left>44</left>
-					<top>242</top>
+					<top>250</top>
 					<width>650</width>
 					<height>64</height>
 					<font>font_findit_meta</font>
@@ -122,7 +123,7 @@
 				<!-- Fade the final synopsis line into the hero surface instead of
 				     exposing Kodi's hard textbox crop on unusually long copy. -->
 				<control type="group">
-					<left>44</left><top>294</top><width>650</width><height>12</height>
+					<left>44</left><top>302</top><width>650</width><height>12</height>
 					<visible>!Skin.HasSetting(findit_hide_hero_plot)</visible>
 					<control type="image"><left>0</left><top>0</top><width>650</width><height>3</height><texture colordiffuse="30101113">colors/white.png</texture></control>
 					<control type="image"><left>0</left><top>3</top><width>650</width><height>3</height><texture colordiffuse="70101113">colors/white.png</texture></control>
