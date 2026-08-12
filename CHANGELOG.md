@@ -21,6 +21,9 @@
   stronger scrim beneath spotlight navigation labels.
 - Rebuilt the Settings landing page with compact descriptive destinations and
   a structured live style preview instead of an oversized decorative mark.
+- Turned that preview into a literal media-card demonstration with a focused
+  halo, accent edge, readable colour swatch, compact style chips, shared panel
+  baseline, and a visible remote-focus rail on the active settings row.
 - Standardised television naming across section headers as Shows rather than a
   mixture of TV and Series.
 - Refined spotlight typography for clean long titles, a deliberately bounded

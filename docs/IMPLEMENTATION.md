@@ -46,7 +46,10 @@ preload nearby artwork. Empty optional rows collapse once loading completes.
 The visible shell follows a single 72 px safe-area gutter. Reusable rail
 components provide a conditional right-edge continuation treatment based on
 `Container(...).HasNext`, while Settings uses compact destination controls and
-a live style-preview panel tied to the selected accent variable.
+a live style-preview panel tied to the selected accent variable. That preview
+shows neighbour cards, a scaled focused card, soft halo, accent baseline,
+colour swatch, and readable style chips. Both panels share a baseline, and the
+active settings row carries a persistent six-pixel accent rail.
 
 Media browsing retains Kodi's standard context and information actions. View
 500 is available for movies, shows, seasons, episodes, videos, add-ons,

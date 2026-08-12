@@ -61,6 +61,9 @@ low-performance settings that remove scaling and fanart crossfades.
 - Rounded media masks and bordered button textures provide restrained corner
   treatment; active remote focus combines a subtle 103% lift with the selected
   accent baseline.
+- Settings previews demonstrate actual component states instead of decorative
+  brand artwork. Pair unfocused and focused cards with a named focus treatment,
+  colour swatch, and readable chips; align preview and actions to one baseline.
 
 ## Core components
 

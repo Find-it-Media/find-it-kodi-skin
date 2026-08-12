@@ -54,6 +54,11 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("<left>72</left><top>148</top><right>72</right>", settings)
         self.assertIn("LIVE STYLE PREVIEW", settings)
         self.assertIn("$VAR[FindItAccentNameVar]", settings)
+        self.assertIn("Remote focus", settings)
+        self.assertIn("Scale, soft halo + accent edge", settings)
+        self.assertIn("Control.HasFocus(7100)", settings)
+        self.assertIn("Artwork stays clean. Context sits below.", settings)
+        self.assertNotIn("Find It Original", settings)
         self.assertNotIn('<width>520</width><height>520</height>', settings)
 
     def test_home_has_featured_hero_and_ten_reusable_shelves(self):
