@@ -12,6 +12,9 @@
   indicators, and a clear information action.
 - Reworked the ambiguous floating spotlight thumbnails into a solid editorial
   dock with readable titles, active position, and remote browsing guidance.
+- Rebuilt Featured Picks as taller, wider artwork-over-title tiles, showing
+  four comfortable cards at once and scrolling to the fifth without breaking
+  titles inside narrow text columns.
 - Refined spotlight typography for clean long titles, a deliberately bounded
   synopsis, clearer detail action, and more reliable visual hierarchy.
 - Added branded in-row loading feedback and artwork preloading for asynchronous

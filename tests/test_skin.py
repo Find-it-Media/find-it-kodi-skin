@@ -70,6 +70,13 @@ class SkinContractTests(unittest.TestCase):
         )
         self.assertIsNone(title.find("scroll"))
         self.assertEqual(title.findtext("width"), "730")
+        featured_panel = hero.find(".//control[@type='panel']")
+        self.assertEqual(featured_panel.find("itemlayout").attrib["width"], "226")
+        self.assertEqual(featured_panel.findtext("width"), "904")
+        self.assertEqual(featured_panel.findtext("height"), "154")
+        featured_title = featured_panel.find("itemlayout/control[@type='textbox']")
+        self.assertEqual(featured_title.findtext("width"), "186")
+        self.assertEqual(featured_title.findtext("height"), "52")
 
     def test_async_home_content_has_branded_loading_feedback(self):
         root = ElementTree.parse(ROOT / "xml" / "Includes_FindIt.xml").getroot()
