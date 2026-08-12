@@ -22,6 +22,22 @@ shelves, dedicated section layouts, utility search and native power actions, and
 rounded poster or landscape cards with active-shelf metadata below the artwork. Wall view
 500 remains aligned with the video add-on's default.
 
+## Current interface
+
+| Home | Shows |
+| --- | --- |
+| ![Find It Home](docs/screenshots/01-home.png) | ![Find It Shows](docs/screenshots/02-shows.png) |
+| Movies | Lists |
+| ![Find It Movies](docs/screenshots/03-movies.png) | ![Find It Lists](docs/screenshots/04-lists.png) |
+| Settings | Details |
+| ![Find It Settings](docs/screenshots/05-settings.png) | ![Find It Details](docs/screenshots/06-details.png) |
+| Search | Media wall |
+| ![Find It Search](docs/screenshots/07-search.png) | ![Find It Media Wall](docs/screenshots/08-media-wall.png) |
+
+Screenshots are captured at 2560×1440 from the current Kodi preview and are
+kept as review documentation; they are intentionally excluded from the
+installable add-on archive.
+
 ## Build and install
 
 ```bash

@@ -15,6 +15,14 @@
 - Rebuilt Featured Picks as taller, wider artwork-over-title tiles, showing
   four comfortable cards at once and scrolling to the fifth without breaking
   titles inside narrow text columns.
+- Unified Home, Shows, Movies, Lists, Settings, branding, and utility actions
+  around a shared 72-pixel television-safe gutter and 24-pixel section rhythm.
+- Added conditional continuation fades and arrows to horizontal rails, plus a
+  stronger scrim beneath spotlight navigation labels.
+- Rebuilt the Settings landing page with compact descriptive destinations and
+  a structured live style preview instead of an oversized decorative mark.
+- Standardised television naming across section headers as Shows rather than a
+  mixture of TV and Series.
 - Refined spotlight typography for clean long titles, a deliberately bounded
   synopsis, clearer detail action, and more reliable visual hierarchy.
 - Added branded in-row loading feedback and artwork preloading for asynchronous

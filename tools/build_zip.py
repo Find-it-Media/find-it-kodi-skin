@@ -44,6 +44,8 @@ def package_files():
         relative = path.relative_to(ROOT)
         if not path.is_file() or any(part in EXCLUDED_PARTS for part in relative.parts):
             continue
+        if relative.parts[:2] == ("docs", "screenshots"):
+            continue
         if path.name in EXCLUDED_NAMES or path.suffix in {".pyc", ".zip"}:
             continue
         yield path, relative

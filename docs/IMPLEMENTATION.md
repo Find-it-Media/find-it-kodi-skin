@@ -43,6 +43,11 @@ Asynchronous home containers reserve their component geometry while updating,
 show a restrained branded loading indicator when no items have arrived, and
 preload nearby artwork. Empty optional rows collapse once loading completes.
 
+The visible shell follows a single 72 px safe-area gutter. Reusable rail
+components provide a conditional right-edge continuation treatment based on
+`Container(...).HasNext`, while Settings uses compact destination controls and
+a live style-preview panel tied to the selected accent variable.
+
 Media browsing retains Kodi's standard context and information actions. View
 500 is available for movies, shows, seasons, episodes, videos, add-ons,
 favourites, and other supported content, matching Find It's forced view ID.

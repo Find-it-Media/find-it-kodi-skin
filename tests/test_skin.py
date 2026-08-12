@@ -43,6 +43,19 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("Control.HasFocus(9100)", home)
         self.assertIn("Control.HasFocus(9101)", home)
 
+    def test_home_uses_one_safe_area_and_settings_preview(self):
+        home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")
+        for group_id in ("3000", "4000", "5000", "6000"):
+            marker = '<control type="group" id="{}">'.format(group_id)
+            section = home[home.index(marker) : home.index(marker) + 180]
+            self.assertIn("<left>72</left><top>124</top><right>72</right>", section)
+        settings_marker = '<control type="group" id="7000">'
+        settings = home[home.index(settings_marker) :]
+        self.assertIn("<left>72</left><top>148</top><right>72</right>", settings)
+        self.assertIn("LIVE STYLE PREVIEW", settings)
+        self.assertIn("$VAR[FindItAccentNameVar]", settings)
+        self.assertNotIn('<width>520</width><height>520</height>', settings)
+
     def test_home_has_featured_hero_and_ten_reusable_shelves(self):
         root = ElementTree.parse(ROOT / "xml" / "Home.xml").getroot()
         home_group = root.find(".//control[@type='group'][@id='3000']")
@@ -60,6 +73,7 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("LEFT / RIGHT TO BROWSE", components)
         self.assertIn("CurrentItem", components)
         self.assertIn("VIEW DETAILS", components)
+        self.assertIn("Fade the final synopsis line", components)
         hero = ElementTree.parse(ROOT / "xml" / "Includes_FindIt.xml").getroot().find(
             "./include[@name='FindItHero']"
         )
@@ -117,7 +131,7 @@ class SkinContractTests(unittest.TestCase):
                 "Browse TV Collections",
                 "Browse Movie Collections",
                 "Movie Genres",
-                "TV Genres",
+                "Show Genres",
                 "Smart Picks",
                 "Favourites",
                 "Providers",
@@ -162,6 +176,8 @@ class SkinContractTests(unittest.TestCase):
                     accents.append((image.findtext("width"), image.findtext("height")))
             self.assertEqual(accents, [dimensions])
         self.assertIn("ListItem.PercentPlayed", (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8"))
+        self.assertIn("FindItRailContinuation", (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8"))
+        self.assertIn("HasNext", (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8"))
 
     def test_find_it_personalisation_is_exposed_and_focus_owned(self):
         components = (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8")
@@ -205,6 +221,7 @@ class SkinContractTests(unittest.TestCase):
             self.assertIn("skin.findit/fonts/Roboto-Thin.ttf", names)
             self.assertEqual({name.split("/", 1)[0] for name in names}, {PACKAGE_NAME})
             self.assertFalse(any("/tests/" in name or "/tools/" in name or "/.git/" in name for name in names))
+            self.assertFalse(any("/docs/screenshots/" in name for name in names))
 
 
 if __name__ == "__main__":

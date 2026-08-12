@@ -21,7 +21,7 @@
 
 		<!-- Find It brand and primary horizontal navigation. -->
 		<control type="image">
-			<left>54</left>
+			<left>72</left>
 			<top>25</top>
 			<width>54</width>
 			<height>54</height>
@@ -29,7 +29,7 @@
 			<texture>findit-mark-v2.png</texture>
 		</control>
 		<control type="label">
-			<left>118</left>
+			<left>136</left>
 			<top>23</top>
 			<width>178</width>
 			<height>58</height>
@@ -39,7 +39,7 @@
 			<label>FIND IT</label>
 		</control>
 		<control type="fixedlist" id="9000">
-			<left>330</left>
+			<left>348</left>
 			<top>24</top>
 			<width>780</width>
 			<height>62</height>
@@ -99,7 +99,7 @@
 
 		<!-- Compact utility actions stay secondary to the main menu. -->
 		<control type="button" id="9100">
-			<left>1694</left><top>25</top><width>56</width><height>56</height>
+			<left>1722</left><top>25</top><width>56</width><height>56</height>
 			<label></label><font></font>
 			<texturefocus colordiffuse="$VAR[FindItAccentColorVar]">buttons/button-nofo.png</texturefocus>
 			<texturenofocus colordiffuse="findit_card">buttons/button-nofo.png</texturenofocus>
@@ -107,16 +107,16 @@
 			<onleft>9000</onleft><onright>9101</onright><onup>9000</onup><ondown>9000</ondown>
 		</control>
 		<control type="image">
-			<left>1707</left><top>38</top><width>30</width><height>30</height>
+			<left>1735</left><top>38</top><width>30</width><height>30</height>
 			<aspectratio>keep</aspectratio><texture>icons/search.png</texture>
 		</control>
 		<control type="image">
-			<left>1704</left><top>78</top><width>36</width><height>3</height>
+			<left>1732</left><top>78</top><width>36</width><height>3</height>
 			<texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture>
 			<visible>Control.HasFocus(9100)</visible>
 		</control>
 		<control type="button" id="9101">
-			<left>1764</left><top>25</top><width>56</width><height>56</height>
+			<left>1792</left><top>25</top><width>56</width><height>56</height>
 			<label></label><font></font>
 			<texturefocus colordiffuse="$VAR[FindItAccentColorVar]">buttons/button-nofo.png</texturefocus>
 			<texturenofocus colordiffuse="findit_card">buttons/button-nofo.png</texturenofocus>
@@ -124,18 +124,18 @@
 			<onleft>9100</onleft><onright>9000</onright><onup>9000</onup><ondown>9000</ondown>
 		</control>
 		<control type="image">
-			<left>1777</left><top>38</top><width>30</width><height>30</height>
+			<left>1805</left><top>38</top><width>30</width><height>30</height>
 			<aspectratio>keep</aspectratio><texture>icons/power.png</texture>
 		</control>
 		<control type="image">
-			<left>1774</left><top>78</top><width>36</width><height>3</height>
+			<left>1802</left><top>78</top><width>36</width><height>3</height>
 			<texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture>
 			<visible>Control.HasFocus(9101)</visible>
 		</control>
 
 		<!-- HOME: one spotlight and ten content-first shelves. -->
 		<control type="group" id="3000">
-			<left>70</left><top>112</top><right>70</right><bottom>0</bottom>
+			<left>72</left><top>124</top><right>72</right><bottom>0</bottom>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(id),home)</visible>
 			<include>FindItOpenClose</include>
 			<control type="grouplist" id="3001">
@@ -169,7 +169,7 @@
 					<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=recommendations&amp;limit=20"/>
 				</include>
 				<include content="FindItPosterShelf">
-					<param name="header" value="Popular TV"/><param name="list_id" value="3170"/><param name="up_id" value="3160"/><param name="down_id" value="3180"/>
+					<param name="header" value="Popular Shows"/><param name="list_id" value="3170"/><param name="up_id" value="3160"/><param name="down_id" value="3180"/>
 					<param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=popular&amp;limit=20"/>
 				</include>
 				<include content="FindItPosterShelf">
@@ -189,7 +189,7 @@
 
 		<!-- SHOWS: television-first spotlight and shelves. -->
 		<control type="group" id="4000">
-			<left>70</left><top>112</top><right>70</right><bottom>0</bottom>
+			<left>72</left><top>124</top><right>72</right><bottom>0</bottom>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(id),shows)</visible>
 			<include>FindItOpenClose</include>
 			<control type="grouplist" id="4001">
@@ -200,7 +200,7 @@
 				</include>
 				<include content="FindItLandscapeShelf"><param name="header" value="Continue Watching TV"/><param name="list_id" value="4110"/><param name="up_id" value="4100"/><param name="down_id" value="4120"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_continue&amp;type=series&amp;limit=20"/></include>
 				<include content="FindItPosterShelf"><param name="header" value="Trending Shows"/><param name="list_id" value="4120"/><param name="up_id" value="4110"/><param name="up_fallback_id" value="4100"/><param name="down_id" value="4130"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=trending&amp;limit=20"/></include>
-				<include content="FindItPosterShelf"><param name="header" value="Popular Series"/><param name="list_id" value="4130"/><param name="up_id" value="4120"/><param name="down_id" value="4140"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=popular&amp;limit=20"/></include>
+				<include content="FindItPosterShelf"><param name="header" value="Popular Shows"/><param name="list_id" value="4130"/><param name="up_id" value="4120"/><param name="down_id" value="4140"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=popular&amp;limit=20"/></include>
 				<include content="FindItPosterShelf"><param name="header" value="Recommended Shows"/><param name="list_id" value="4140"/><param name="up_id" value="4130"/><param name="down_id" value="4150"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=recommendations&amp;limit=20"/></include>
 				<include content="FindItPosterShelf"><param name="header" value="Recently Viewed TV"/><param name="list_id" value="4150"/><param name="up_id" value="4140"/><param name="down_id" value="4160"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_recent&amp;type=series&amp;limit=20"/></include>
 				<include content="FindItPosterShelf"><param name="header" value="Trending Anime"/><param name="list_id" value="4160"/><param name="up_id" value="4150"/><param name="down_id" value="4170"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=anime&amp;feed=trending&amp;limit=20"/></include>
@@ -211,7 +211,7 @@
 
 		<!-- MOVIES: film-first spotlight and shelves. -->
 		<control type="group" id="5000">
-			<left>70</left><top>112</top><right>70</right><bottom>0</bottom>
+			<left>72</left><top>124</top><right>72</right><bottom>0</bottom>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(id),movies)</visible>
 			<include>FindItOpenClose</include>
 			<control type="grouplist" id="5001">
@@ -229,16 +229,16 @@
 
 		<!-- LISTS: modular curated and discovery entry points. -->
 		<control type="group" id="6000">
-			<left>70</left><top>112</top><right>70</right><bottom>0</bottom>
+			<left>72</left><top>124</top><right>72</right><bottom>0</bottom>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(id),lists)</visible>
 			<include>FindItOpenClose</include>
 			<control type="grouplist" id="6001">
 				<include>FindItSectionScroller</include>
 				<include content="FindItHero"><param name="list_id" value="6100"/><param name="down_id" value="6110"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=popular&amp;limit=5"/></include>
 				<include content="FindItPosterShelf"><param name="header" value="Curated Movie Picks"/><param name="list_id" value="6110"/><param name="up_id" value="6100"/><param name="down_id" value="6120"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=movie&amp;feed=popular&amp;limit=20"/></include>
-				<include content="FindItPosterShelf"><param name="header" value="Curated TV Picks"/><param name="list_id" value="6120"/><param name="up_id" value="6110"/><param name="down_id" value="6130"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=popular&amp;limit=20"/></include>
+				<include content="FindItPosterShelf"><param name="header" value="Curated Show Picks"/><param name="list_id" value="6120"/><param name="up_id" value="6110"/><param name="down_id" value="6130"/><param name="content_path" value="plugin://plugin.video.findit/?action=home_feed&amp;type=series&amp;feed=popular&amp;limit=20"/></include>
 				<include content="FindItDiscoveryShelf"><param name="header" value="Movie Genres"/><param name="list_id" value="6130"/><param name="up_id" value="6120"/><param name="down_id" value="6140"/><param name="content_path" value="plugin://plugin.video.findit/?action=genres&amp;type=movie"/></include>
-				<include content="FindItDiscoveryShelf"><param name="header" value="TV Genres"/><param name="list_id" value="6140"/><param name="up_id" value="6130"/><param name="down_id" value="6150"/><param name="content_path" value="plugin://plugin.video.findit/?action=genres&amp;type=series"/></include>
+				<include content="FindItDiscoveryShelf"><param name="header" value="Show Genres"/><param name="list_id" value="6140"/><param name="up_id" value="6130"/><param name="down_id" value="6150"/><param name="content_path" value="plugin://plugin.video.findit/?action=genres&amp;type=series"/></include>
 				<include content="FindItDiscoveryShelf"><param name="header" value="Smart Picks"/><param name="list_id" value="6150"/><param name="up_id" value="6140"/><param name="down_id" value="6160"/><param name="content_path" value="plugin://plugin.video.findit/?action=smart"/></include>
 				<include content="FindItDiscoveryShelf"><param name="header" value="Favourites"/><param name="list_id" value="6160"/><param name="up_id" value="6150"/><param name="down_id" value="6170"/><param name="content_path" value="plugin://plugin.video.findit/?action=favourites"/></include>
 				<include content="FindItDiscoveryShelf"><param name="header" value="Providers"/><param name="list_id" value="6170"/><param name="up_id" value="6160"/><param name="down_id" value="9000"/><param name="content_path" value="plugin://plugin.video.findit/?action=providers"/></include>
@@ -247,19 +247,31 @@
 
 		<!-- SETTINGS: intentionally restrained and direct. -->
 		<control type="group" id="7000">
-			<left>110</left><top>170</top><right>110</right><bottom>90</bottom>
+			<left>72</left><top>148</top><right>72</right><bottom>72</bottom>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(id),settings)</visible>
 			<include>FindItOpenClose</include>
-			<control type="label"><left>0</left><top>20</top><width>1100</width><height>80</height><font>font_findit_hero</font><textcolor>white</textcolor><label>Make Find It yours.</label></control>
-			<control type="label"><left>2</left><top>112</top><width>1050</width><height>48</height><font>font_findit_meta</font><textcolor>findit_muted</textcolor><label>Appearance, widgets, playback, sources and system controls.</label></control>
+			<control type="label"><left>0</left><top>12</top><width>1100</width><height>72</height><font>font_findit_hero</font><textcolor>white</textcolor><label>Make Find It yours.</label></control>
+			<control type="label"><left>2</left><top>92</top><width>1050</width><height>48</height><font>font_findit_meta</font><textcolor>findit_muted</textcolor><label>Appearance, content, playback and system controls.</label></control>
 			<control type="grouplist" id="7090">
-				<left>0</left><top>220</top><width>920</width><height>520</height><orientation>vertical</orientation><itemgap>18</itemgap>
-				<control type="button" id="7100"><width>820</width><height>82</height><font>font_findit_nav</font><label>Find It skin settings</label><textoffsetx>30</textoffsetx><texturefocus colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texturefocus><texturenofocus colordiffuse="findit_card">buttons/button-nofo.png</texturenofocus><onup>9000</onup><ondown>7110</ondown><onclick>ActivateWindow(skinsettings)</onclick></control>
-				<control type="button" id="7110"><width>820</width><height>82</height><font>font_findit_nav</font><label>Find It add-on settings</label><textoffsetx>30</textoffsetx><texturefocus colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texturefocus><texturenofocus colordiffuse="findit_card">buttons/button-nofo.png</texturenofocus><onup>7100</onup><ondown>7120</ondown><onclick>Addon.OpenSettings(plugin.video.findit)</onclick></control>
-				<control type="button" id="7120"><width>820</width><height>82</height><font>font_findit_nav</font><label>Kodi settings</label><textoffsetx>30</textoffsetx><texturefocus colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texturefocus><texturenofocus colordiffuse="findit_card">buttons/button-nofo.png</texturenofocus><onup>7110</onup><ondown>7130</ondown><onclick>ActivateWindow(settings)</onclick></control>
-				<control type="button" id="7130"><width>820</width><height>82</height><font>font_findit_nav</font><label>Search Find It</label><textoffsetx>30</textoffsetx><texturefocus colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texturefocus><texturenofocus colordiffuse="findit_card">buttons/button-nofo.png</texturenofocus><onup>7120</onup><ondown>9000</ondown><onclick>ActivateWindow(Videos,plugin://plugin.video.findit/?action=search_menu,return)</onclick></control>
+				<left>0</left><top>188</top><width>650</width><height>520</height><orientation>vertical</orientation><itemgap>16</itemgap>
+				<control type="button" id="7100"><width>620</width><height>84</height><font>font_findit_nav</font><label>Skin appearance</label><label2>COLOUR + LAYOUT  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="$VAR[FindItAccentColorVar]" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="findit_card" border="21">buttons/button-nofo.png</texturenofocus><onup>9000</onup><ondown>7110</ondown><onclick>ActivateWindow(skinsettings)</onclick></control>
+				<control type="button" id="7110"><width>620</width><height>84</height><font>font_findit_nav</font><label>Find It add-on</label><label2>CONTENT + PLAYBACK  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="$VAR[FindItAccentColorVar]" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="findit_card" border="21">buttons/button-nofo.png</texturenofocus><onup>7100</onup><ondown>7120</ondown><onclick>Addon.OpenSettings(plugin.video.findit)</onclick></control>
+				<control type="button" id="7120"><width>620</width><height>84</height><font>font_findit_nav</font><label>Kodi system</label><label2>SERVICES + DEVICES  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="$VAR[FindItAccentColorVar]" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="findit_card" border="21">buttons/button-nofo.png</texturenofocus><onup>7110</onup><ondown>7130</ondown><onclick>ActivateWindow(settings)</onclick></control>
+				<control type="button" id="7130"><width>620</width><height>84</height><font>font_findit_nav</font><label>Search Find It</label><label2>MOVIES + SHOWS  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="$VAR[FindItAccentColorVar]" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="findit_card" border="21">buttons/button-nofo.png</texturenofocus><onup>7120</onup><ondown>9000</ondown><onclick>ActivateWindow(Videos,plugin://plugin.video.findit/?action=search_menu,return)</onclick></control>
 			</control>
-			<control type="image"><right>80</right><top>160</top><width>520</width><height>520</height><aspectratio>keep</aspectratio><texture>findit-mark-v2.png</texture><colordiffuse>55FFFFFF</colordiffuse></control>
+			<control type="group">
+				<left>720</left><top>170</top><width>1020</width><height>540</height>
+				<control type="image"><left>0</left><top>0</top><width>1020</width><height>540</height><texture colordiffuse="findit_card" border="21">buttons/button-nofo.png</texture></control>
+				<control type="label"><left>40</left><top>28</top><width>520</width><height>40</height><font>font_findit_nav</font><textcolor>white</textcolor><label>LIVE STYLE PREVIEW</label></control>
+				<control type="label"><right>40</right><top>32</top><width>360</width><height>34</height><font>font_findit_meta</font><textcolor>$VAR[FindItAccentColorVar]</textcolor><align>right</align><label>$VAR[FindItAccentNameVar]</label></control>
+				<control type="image"><left>40</left><top>82</top><width>940</width><height>3</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture></control>
+				<control type="image"><left>40</left><top>116</top><width>560</width><height>315</height><aspectratio>scale</aspectratio><texture background="true" diffuse="findit-landscape-mask.png">findit-hero-v2.png</texture></control>
+				<control type="image"><left>632</left><top>116</top><width>190</width><height>285</height><aspectratio>scale</aspectratio><texture diffuse="findit-poster-mask.png">findit-hero-v2.png</texture></control>
+				<control type="image"><left>840</left><top>116</top><width>100</width><height>100</height><aspectratio>keep</aspectratio><texture>findit-mark-v2.png</texture></control>
+				<control type="label"><left>632</left><top>418</top><width>310</width><height>36</height><font>font_findit_nav</font><textcolor>white</textcolor><label>Find It Original</label></control>
+				<control type="label"><left>40</left><top>466</top><width>900</width><height>34</height><font>font_findit_meta</font><textcolor>findit_muted</textcolor><label>OBSIDIAN  •  ROUNDED MEDIA  •  REMOTE FIRST</label></control>
+				<control type="image"><left>40</left><top>512</top><width>280</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture></control>
+			</control>
 		</control>
 	</controls>
 </window>

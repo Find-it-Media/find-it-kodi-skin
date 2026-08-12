@@ -50,6 +50,18 @@ Focus and tray transitions should normally complete within 120–180 ms. Page
 changes may use a restrained 180–240 ms fade. Provide reduced-motion and
 low-performance settings that remove scaling and fanart crossfades.
 
+## Spatial system
+
+- Use a 72 px outer safe-area gutter on the 1920×1080 design canvas.
+- Separate the 108 px global header from page content with 16 px of air.
+- Use 24 px as the standard gap between stacked sections and 16 px inside
+  compact control groups.
+- Horizontal rails end inside the safe area. When more content exists, show a
+  conditional continuation fade and direction cue instead of a clipped card.
+- Rounded media masks and bordered button textures provide restrained corner
+  treatment; active remote focus combines a subtle 103% lift with the selected
+  accent baseline.
+
 ## Core components
 
 - Horizontal primary navigation

@@ -8,9 +8,27 @@
 	<include name="FindItSectionScroller">
 		<orientation>vertical</orientation>
 		<height>970</height>
-		<itemgap>18</itemgap>
+		<itemgap>24</itemgap>
 		<scrolltime tween="cubic" easing="out">240</scrolltime>
 		<usecontrolcoords>true</usecontrolcoords>
+	</include>
+
+	<include name="FindItRailContinuation">
+		<definition>
+			<control type="group">
+				<right>0</right><top>$PARAM[top]</top><width>96</width><height>$PARAM[height]</height>
+				<visible>Container($PARAM[list_id]).HasNext</visible>
+				<control type="image"><left>0</left><top>0</top><width>16</width><height>$PARAM[height]</height><texture colordiffuse="18141414">colors/white.png</texture></control>
+				<control type="image"><left>16</left><top>0</top><width>16</width><height>$PARAM[height]</height><texture colordiffuse="38141414">colors/white.png</texture></control>
+				<control type="image"><left>32</left><top>0</top><width>16</width><height>$PARAM[height]</height><texture colordiffuse="68141414">colors/white.png</texture></control>
+				<control type="image"><left>48</left><top>0</top><width>16</width><height>$PARAM[height]</height><texture colordiffuse="98141414">colors/white.png</texture></control>
+				<control type="image"><left>64</left><top>0</top><width>32</width><height>$PARAM[height]</height><texture colordiffuse="E8141414">colors/white.png</texture></control>
+				<control type="image">
+					<right>18</right><centertop>50%</centertop><width>18</width><height>30</height>
+					<aspectratio>keep</aspectratio><texture colordiffuse="$VAR[FindItAccentColorVar]">overlays/arrowright.png</texture>
+				</control>
+			</control>
+		</definition>
 	</include>
 
 	<include name="FindItLoadingState">
@@ -101,6 +119,16 @@
 					<label>$INFO[Container($PARAM[list_id]).ListItem.Plot]</label>
 					<visible>!Skin.HasSetting(findit_hide_hero_plot)</visible>
 				</control>
+				<!-- Fade the final synopsis line into the hero surface instead of
+				     exposing Kodi's hard textbox crop on unusually long copy. -->
+				<control type="group">
+					<left>44</left><top>294</top><width>650</width><height>12</height>
+					<visible>!Skin.HasSetting(findit_hide_hero_plot)</visible>
+					<control type="image"><left>0</left><top>0</top><width>650</width><height>3</height><texture colordiffuse="30101113">colors/white.png</texture></control>
+					<control type="image"><left>0</left><top>3</top><width>650</width><height>3</height><texture colordiffuse="70101113">colors/white.png</texture></control>
+					<control type="image"><left>0</left><top>6</top><width>650</width><height>3</height><texture colordiffuse="B0101113">colors/white.png</texture></control>
+					<control type="image"><left>0</left><top>9</top><width>650</width><height>3</height><texture colordiffuse="E8101113">colors/white.png</texture></control>
+				</control>
 				<control type="image">
 					<left>44</left>
 					<top>338</top>
@@ -120,7 +148,7 @@
 					<label>VIEW DETAILS</label>
 				</control>
 				<control type="image">
-					<left>778</left><top>292</top><width>962</width><height>168</height>
+					<left>778</left><top>260</top><width>962</width><height>200</height>
 					<texture colordiffuse="F2101113">colors/white.png</texture>
 				</control>
 				<control type="label">
@@ -183,6 +211,9 @@
 					</focusedlayout>
 					<content target="videos" limit="5">$PARAM[content_path]</content>
 				</control>
+				<include content="FindItRailContinuation">
+					<param name="list_id" value="$PARAM[list_id]"/><param name="top" value="300"/><param name="height" value="154"/>
+				</include>
 				<include content="FindItLoadingState">
 					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="42"/><param name="top" value="190"/><param name="width" value="640"/><param name="header" value="SPOTLIGHT"/>
 				</include>
@@ -214,7 +245,7 @@
 	<include name="FindItPosterRail">
 		<definition>
 			<control type="fixedlist" id="$PARAM[list_id]">
-				<left>0</left><top>52</top><right>0</right><height>330</height>
+				<left>0</left><top>58</top><right>0</right><height>330</height>
 				<orientation>horizontal</orientation><focusposition>0</focusposition><movement>$PARAM[movement]</movement>
 				<preloaditems>2</preloaditems>
 				<scrolltime tween="cubic" easing="out">180</scrolltime>
@@ -268,7 +299,7 @@
 		<definition>
 			<control type="group">
 				<width>1780</width>
-				<height>390</height>
+				<height>396</height>
 				<visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating]</visible>
 				<control type="label">
 					<left>4</left>
@@ -292,7 +323,10 @@
 					<param name="label_left" value="2"/><param name="label_top" value="264"/><param name="label_width" value="176"/><param name="zoom_center" value="90,130"/>
 				</include>
 				<include content="FindItLoadingState">
-					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="4"/><param name="top" value="62"/><param name="width" value="700"/><param name="header" value="$PARAM[header]"/>
+					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="4"/><param name="top" value="68"/><param name="width" value="700"/><param name="header" value="$PARAM[header]"/>
+				</include>
+				<include content="FindItRailContinuation">
+					<param name="list_id" value="$PARAM[list_id]"/><param name="top" value="58"/><param name="height" value="292"/>
 				</include>
 			</control>
 		</definition>
@@ -324,7 +358,7 @@
 		<definition>
 			<control type="group">
 				<width>1780</width>
-				<height>300</height>
+				<height>306</height>
 				<visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating]</visible>
 				<control type="label">
 					<left>4</left>
@@ -337,7 +371,7 @@
 				</control>
 				<control type="fixedlist" id="$PARAM[list_id]">
 					<left>0</left>
-					<top>52</top>
+					<top>58</top>
 					<right>0</right>
 					<height>240</height>
 					<orientation>horizontal</orientation>
@@ -397,7 +431,10 @@
 					<content target="videos" limit="20">$PARAM[content_path]</content>
 				</control>
 				<include content="FindItLoadingState">
-					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="4"/><param name="top" value="62"/><param name="width" value="700"/><param name="header" value="$PARAM[header]"/>
+					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="4"/><param name="top" value="68"/><param name="width" value="700"/><param name="header" value="$PARAM[header]"/>
+				</include>
+				<include content="FindItRailContinuation">
+					<param name="list_id" value="$PARAM[list_id]"/><param name="top" value="58"/><param name="height" value="192"/>
 				</include>
 			</control>
 		</definition>
@@ -412,14 +449,14 @@
 		<definition>
 			<control type="group">
 				<width>1780</width>
-				<height>286</height>
+				<height>292</height>
 				<visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating]</visible>
 				<control type="label">
 					<left>4</left><top>0</top><width>900</width><height>46</height>
 					<font>font_findit_shelf</font><textcolor>white</textcolor><label>$PARAM[header]</label>
 				</control>
 				<control type="fixedlist" id="$PARAM[list_id]">
-					<left>0</left><top>52</top><right>0</right><height>222</height>
+					<left>0</left><top>58</top><right>0</right><height>222</height>
 					<orientation>horizontal</orientation><focusposition>0</focusposition><movement>5</movement>
 					<preloaditems>2</preloaditems>
 					<scrolltime tween="cubic" easing="out">180</scrolltime>
@@ -486,7 +523,10 @@
 					<content target="videos" limit="20">$PARAM[content_path]</content>
 				</control>
 				<include content="FindItLoadingState">
-					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="4"/><param name="top" value="62"/><param name="width" value="700"/><param name="header" value="$PARAM[header]"/>
+					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="4"/><param name="top" value="68"/><param name="width" value="700"/><param name="header" value="$PARAM[header]"/>
+				</include>
+				<include content="FindItRailContinuation">
+					<param name="list_id" value="$PARAM[list_id]"/><param name="top" value="58"/><param name="height" value="192"/>
 				</include>
 			</control>
 		</definition>
