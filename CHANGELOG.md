@@ -9,6 +9,10 @@
   indicators, and a clear information action.
 - Reworked the ambiguous floating spotlight thumbnails into a solid editorial
   dock with readable titles, active position, and remote browsing guidance.
+- Refined spotlight typography for clean long titles, a deliberately bounded
+  synopsis, clearer detail action, and more reliable visual hierarchy.
+- Added branded in-row loading feedback and artwork preloading for asynchronous
+  spotlight, poster, landscape, and discovery content.
 - Rebuilt video information as an original full-screen cinematic Find It
   experience while retaining Kodi-native Play, Browse, Trailer, Artwork,
   Refresh, context-menu, progress, and cast controls.

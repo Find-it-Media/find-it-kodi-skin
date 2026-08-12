@@ -13,6 +13,25 @@
 		<usecontrolcoords>true</usecontrolcoords>
 	</include>
 
+	<include name="FindItLoadingState">
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[width]</width><height>86</height>
+				<visible>Container($PARAM[list_id]).IsUpdating + !Integer.IsGreater(Container($PARAM[list_id]).NumItems,0)</visible>
+				<control type="image">
+					<left>4</left><top>18</top><width>42</width><height>42</height><aspectratio>keep</aspectratio>
+					<texture colordiffuse="$VAR[FindItAccentColorVar]">spinner.png</texture>
+					<animation effect="rotate" center="auto" start="0" end="360" time="900" loop="true" reversible="false" condition="!Skin.HasSetting(findit_reduce_motion)">Conditional</animation>
+				</control>
+				<control type="label">
+					<left>62</left><top>13</top><width>520</width><height>52</height>
+					<font>font_findit_meta</font><textcolor>findit_muted</textcolor><aligny>center</aligny>
+					<label>LOADING $PARAM[header]…</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
 	<include name="FindItHero">
 		<param name="visible">true</param>
 		<param name="fallback_down_id">9000</param>
@@ -20,7 +39,7 @@
 			<control type="group">
 				<width>1780</width>
 				<height>500</height>
-				<visible>$PARAM[visible]</visible>
+				<visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating]</visible>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -55,17 +74,17 @@
 				</control>
 				<control type="label">
 					<left>42</left>
-					<top>98</top>
-					<width>720</width>
-					<height>92</height>
+					<top>104</top>
+					<width>730</width>
+					<height>76</height>
 					<font>font_findit_hero</font>
 					<textcolor>white</textcolor>
+					<aligny>center</aligny>
 					<label>$INFO[Container($PARAM[list_id]).ListItem.Label]</label>
-					<scroll>true</scroll>
 				</control>
 				<control type="label">
 					<left>44</left>
-					<top>194</top>
+					<top>202</top>
 					<width>650</width>
 					<height>36</height>
 					<font>font_findit_meta</font>
@@ -74,9 +93,9 @@
 				</control>
 				<control type="textbox">
 					<left>44</left>
-					<top>240</top>
+					<top>242</top>
 					<width>650</width>
-					<height>112</height>
+					<height>64</height>
 					<font>font_findit_meta</font>
 					<textcolor>white</textcolor>
 					<label>$INFO[Container($PARAM[list_id]).ListItem.Plot]</label>
@@ -84,42 +103,43 @@
 				</control>
 				<control type="image">
 					<left>44</left>
-					<top>364</top>
+					<top>338</top>
 					<width>218</width>
 					<height>54</height>
 					<texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture>
 				</control>
 				<control type="label">
 					<left>44</left>
-					<top>364</top>
+					<top>338</top>
 					<width>218</width>
 					<height>54</height>
 					<font>font_findit_nav</font>
 					<textcolor>white</textcolor>
 					<align>center</align>
 					<aligny>center</aligny>
-					<label>MORE INFO</label>
+					<label>VIEW DETAILS</label>
 				</control>
 				<control type="image">
-					<left>778</left><top>342</top><width>962</width><height>118</height>
+					<left>778</left><top>338</top><width>962</width><height>122</height>
 					<texture colordiffuse="F2101113">colors/white.png</texture>
 				</control>
 				<control type="label">
-					<left>798</left><top>314</top><width>620</width><height>30</height>
+					<left>798</left><top>310</top><width>620</width><height>30</height>
 					<font>font20_title</font><textcolor>white</textcolor>
 					<label>FEATURED PICKS</label>
 				</control>
 				<control type="label">
-					<right>42</right><top>314</top><width>320</width><height>30</height>
+					<right>42</right><top>310</top><width>320</width><height>30</height>
 					<font>font20_title</font><textcolor>findit_muted</textcolor><align>right</align>
 					<label>LEFT / RIGHT TO BROWSE</label>
 				</control>
 				<control type="panel" id="$PARAM[list_id]">
 					<left>790</left>
-					<top>350</top>
+					<top>346</top>
 					<width>940</width>
 					<height>102</height>
 					<orientation>horizontal</orientation>
+					<preloaditems>2</preloaditems>
 					<scrolltime tween="sine" easing="out">180</scrolltime>
 					<onup>9000</onup>
 					<ondown condition="Integer.IsGreater(Container($PARAM[down_id]).NumItems,0) | Container($PARAM[down_id]).IsUpdating">$PARAM[down_id]</ondown>
@@ -163,6 +183,9 @@
 					</focusedlayout>
 					<content target="videos" limit="5">$PARAM[content_path]</content>
 				</control>
+				<include content="FindItLoadingState">
+					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="42"/><param name="top" value="190"/><param name="width" value="640"/><param name="header" value="SPOTLIGHT"/>
+				</include>
 			</control>
 		</definition>
 	</include>
@@ -193,6 +216,7 @@
 			<control type="fixedlist" id="$PARAM[list_id]">
 				<left>0</left><top>52</top><right>0</right><height>330</height>
 				<orientation>horizontal</orientation><focusposition>0</focusposition><movement>$PARAM[movement]</movement>
+				<preloaditems>2</preloaditems>
 				<scrolltime tween="cubic" easing="out">180</scrolltime>
 				<onup condition="Integer.IsGreater(Container($PARAM[up_id]).NumItems,0) | Container($PARAM[up_id]).IsUpdating">$PARAM[up_id]</onup>
 				<onup condition="!Integer.IsGreater(Container($PARAM[up_id]).NumItems,0) + !Container($PARAM[up_id]).IsUpdating">$PARAM[up_fallback_id]</onup>
@@ -267,6 +291,9 @@
 					<param name="art_left" value="6"/><param name="art_width" value="168"/><param name="art_height" value="252"/><param name="line_top" value="257"/>
 					<param name="label_left" value="2"/><param name="label_top" value="264"/><param name="label_width" value="176"/><param name="zoom_center" value="90,130"/>
 				</include>
+				<include content="FindItLoadingState">
+					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="4"/><param name="top" value="62"/><param name="width" value="700"/><param name="header" value="$PARAM[header]"/>
+				</include>
 			</control>
 		</definition>
 	</include>
@@ -314,6 +341,7 @@
 					<right>0</right>
 					<height>240</height>
 					<orientation>horizontal</orientation>
+					<preloaditems>2</preloaditems>
 					<focusposition>0</focusposition>
 					<movement>5</movement>
 					<scrolltime tween="cubic" easing="out">180</scrolltime>
@@ -368,6 +396,9 @@
 					</focusedlayout>
 					<content target="videos" limit="20">$PARAM[content_path]</content>
 				</control>
+				<include content="FindItLoadingState">
+					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="4"/><param name="top" value="62"/><param name="width" value="700"/><param name="header" value="$PARAM[header]"/>
+				</include>
 			</control>
 		</definition>
 	</include>
@@ -390,6 +421,7 @@
 				<control type="fixedlist" id="$PARAM[list_id]">
 					<left>0</left><top>52</top><right>0</right><height>222</height>
 					<orientation>horizontal</orientation><focusposition>0</focusposition><movement>5</movement>
+					<preloaditems>2</preloaditems>
 					<scrolltime tween="cubic" easing="out">180</scrolltime>
 					<onup condition="Integer.IsGreater(Container($PARAM[up_id]).NumItems,0) | Container($PARAM[up_id]).IsUpdating">$PARAM[up_id]</onup>
 					<onup condition="!Integer.IsGreater(Container($PARAM[up_id]).NumItems,0) + !Container($PARAM[up_id]).IsUpdating">$PARAM[up_fallback_id]</onup>
@@ -453,6 +485,9 @@
 					</focusedlayout>
 					<content target="videos" limit="20">$PARAM[content_path]</content>
 				</control>
+				<include content="FindItLoadingState">
+					<param name="list_id" value="$PARAM[list_id]"/><param name="left" value="4"/><param name="top" value="62"/><param name="width" value="700"/><param name="header" value="$PARAM[header]"/>
+				</include>
 			</control>
 		</definition>
 	</include>

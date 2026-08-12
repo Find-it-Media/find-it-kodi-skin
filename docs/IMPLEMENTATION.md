@@ -39,6 +39,10 @@ components. `Home.xml` supplies only section composition, content paths,
 labels, IDs, and navigation order. Select on media opens its native information
 destination, while Back retains Kodi's ordinary window behaviour.
 
+Asynchronous home containers reserve their component geometry while updating,
+show a restrained branded loading indicator when no items have arrived, and
+preload nearby artwork. Empty optional rows collapse once loading completes.
+
 Media browsing retains Kodi's standard context and information actions. View
 500 is available for movies, shows, seasons, episodes, videos, add-ons,
 favourites, and other supported content, matching Find It's forced view ID.

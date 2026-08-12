@@ -52,6 +52,28 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("FEATURED PICKS", components)
         self.assertIn("LEFT / RIGHT TO BROWSE", components)
         self.assertIn("CurrentItem", components)
+        self.assertIn("VIEW DETAILS", components)
+        hero = ElementTree.parse(ROOT / "xml" / "Includes_FindIt.xml").getroot().find(
+            "./include[@name='FindItHero']"
+        )
+        title = next(
+            control
+            for control in hero.findall(".//control[@type='label']")
+            if control.findtext("font") == "font_findit_hero"
+        )
+        self.assertIsNone(title.find("scroll"))
+        self.assertEqual(title.findtext("width"), "730")
+
+    def test_async_home_content_has_branded_loading_feedback(self):
+        root = ElementTree.parse(ROOT / "xml" / "Includes_FindIt.xml").getroot()
+        loading = root.find("./include[@name='FindItLoadingState']")
+        self.assertIsNotNone(loading)
+        visible = " ".join(node.text or "" for node in loading.findall(".//visible"))
+        self.assertIn("IsUpdating", visible)
+        self.assertIn("NumItems", visible)
+        components = (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8")
+        self.assertGreaterEqual(components.count('include content="FindItLoadingState"'), 4)
+        self.assertGreaterEqual(components.count("<preloaditems>2</preloaditems>"), 4)
 
     def test_home_widgets_follow_manifest_routes(self):
         home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")
