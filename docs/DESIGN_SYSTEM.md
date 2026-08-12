@@ -94,6 +94,10 @@ area as Home. Search destinations are landscape cards; movie/show results use
 a six-across poster wall. Generic Kodi breadcrumbs, clock, sort label, back
 folder artwork, and footer chrome stay hidden on this branded surface.
 
+Header chrome has three intentional tiers: Home carries global navigation;
+Search and media directories use a focused title plus item count and explicit
+BACK card; Details uses the same logo lockup with a single BACK affordance.
+
 The spotlight carousel uses a visually separate editorial dock. Every preview
 must name the item and show a clear active state; artwork-only thumbnails are
 not sufficient navigation at television distance.

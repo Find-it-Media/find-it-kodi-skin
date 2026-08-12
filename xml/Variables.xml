@@ -98,7 +98,7 @@
 		<value>$INFO[ListItem.Icon]</value>
 	</variable>
 	<variable name="FindItDirectoryThumbVar">
-		<value condition="ListItem.IsParentFolder">findit-mark-v2.png</value>
+		<value condition="ListItem.IsParentFolder">findit-back.png</value>
 		<value condition="String.Contains(Container.FolderPath,action=search_menu)">findit-hero-v2.png</value>
 		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>

@@ -166,8 +166,11 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("FindItDirectoryLabelVar", variables)
         self.assertIn("FindItWallPosterVar", variables)
         self.assertIn("FindItDirectoryHeadingVar", variables)
+        self.assertIn("findit-back.png", variables)
+        self.assertTrue((ROOT / "media" / "findit-back.png").is_file())
         self.assertIn("String.IsEqual(Container.PluginName,plugin.video.findit)", navigation)
         self.assertIn("Find It plugin directories retain the same identity", navigation)
+        self.assertIn("Full navigation is deliberately reserved for Home", navigation)
 
     def test_details_actions_are_unambiguous(self):
         details = (ROOT / "xml" / "DialogVideoInfo.xml").read_text(encoding="utf-8")
