@@ -5,6 +5,9 @@
 - Rebuilt Home from the ground up around the approved premium streaming brief.
 - Replaced the icon rail with Home, Shows, Movies, Lists, and Settings top
   navigation plus compact search and settings utilities.
+- Replaced the redundant utility settings shortcut beside Search with a Power
+  button that opens Kodi's native exit, shutdown, timer, suspend, and reboot
+  menu according to the capabilities of the device.
 - Added a real five-item fanart spotlight with title, rating, genres, plot,
   indicators, and a clear information action.
 - Reworked the ambiguous floating spotlight thumbnails into a solid editorial

@@ -47,6 +47,8 @@
 			<focusposition>0</focusposition>
 			<movement>4</movement>
 			<scrolltime tween="sine" easing="out">160</scrolltime>
+			<onleft condition="Container(9000).HasFocus(0)">9101</onleft>
+			<onright condition="Container(9000).HasFocus(4)">9100</onright>
 			<ondown condition="String.IsEqual(Container(9000).ListItem.Property(id),home)">3100</ondown>
 			<ondown condition="String.IsEqual(Container(9000).ListItem.Property(id),shows)">4100</ondown>
 			<ondown condition="String.IsEqual(Container(9000).ListItem.Property(id),movies)">5100</ondown>
@@ -102,23 +104,33 @@
 			<texturefocus colordiffuse="$VAR[FindItAccentColorVar]">buttons/button-nofo.png</texturefocus>
 			<texturenofocus colordiffuse="findit_card">buttons/button-nofo.png</texturenofocus>
 			<onclick>ActivateWindow(Videos,plugin://plugin.video.findit/?action=search_menu,return)</onclick>
-			<onleft>9000</onleft><onright>9101</onright><ondown>9000</ondown>
+			<onleft>9000</onleft><onright>9101</onright><onup>9000</onup><ondown>9000</ondown>
 		</control>
 		<control type="image">
 			<left>1707</left><top>38</top><width>30</width><height>30</height>
 			<aspectratio>keep</aspectratio><texture>icons/search.png</texture>
+		</control>
+		<control type="image">
+			<left>1704</left><top>78</top><width>36</width><height>3</height>
+			<texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture>
+			<visible>Control.HasFocus(9100)</visible>
 		</control>
 		<control type="button" id="9101">
 			<left>1764</left><top>25</top><width>56</width><height>56</height>
 			<label></label><font></font>
 			<texturefocus colordiffuse="$VAR[FindItAccentColorVar]">buttons/button-nofo.png</texturefocus>
 			<texturenofocus colordiffuse="findit_card">buttons/button-nofo.png</texturenofocus>
-			<onclick>ActivateWindow(settings)</onclick>
-			<onleft>9100</onleft><onright>9000</onright><ondown>9000</ondown>
+			<onclick>ActivateWindow(shutdownmenu)</onclick>
+			<onleft>9100</onleft><onright>9000</onright><onup>9000</onup><ondown>9000</ondown>
 		</control>
 		<control type="image">
 			<left>1777</left><top>38</top><width>30</width><height>30</height>
-			<aspectratio>keep</aspectratio><texture>icons/settings.png</texture>
+			<aspectratio>keep</aspectratio><texture>icons/power.png</texture>
+		</control>
+		<control type="image">
+			<left>1774</left><top>78</top><width>36</width><height>3</height>
+			<texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture>
+			<visible>Control.HasFocus(9101)</visible>
 		</control>
 
 		<!-- HOME: one spotlight and ten content-first shelves. -->

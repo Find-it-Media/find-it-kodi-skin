@@ -35,6 +35,13 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("FIND IT", home)
         self.assertIn("findit-mark-v2.png", home)
         self.assertIn("action=search_menu", home)
+        self.assertIn("ActivateWindow(shutdownmenu)", home)
+        self.assertIn("icons/power.png", home)
+        self.assertIn("<onleft>9100</onleft><onright>9000</onright>", home)
+        self.assertIn('<onright condition="Container(9000).HasFocus(4)">9100</onright>', home)
+        self.assertIn('<onleft condition="Container(9000).HasFocus(0)">9101</onleft>', home)
+        self.assertIn("Control.HasFocus(9100)", home)
+        self.assertIn("Control.HasFocus(9101)", home)
 
     def test_home_has_featured_hero_and_ten_reusable_shelves(self):
         root = ElementTree.parse(ROOT / "xml" / "Home.xml").getroot()

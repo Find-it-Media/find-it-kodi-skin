@@ -18,7 +18,7 @@ components.
 
 The current preview is a ground-up home redesign with a Home / Shows / Movies /
 Lists / Settings top menu, a five-item cinematic spotlight, ten reusable Home
-shelves, dedicated section layouts, utility search and settings actions, and
+shelves, dedicated section layouts, utility search and native power actions, and
 rounded poster or landscape cards with active-shelf metadata below the artwork. Wall view
 500 remains aligned with the video add-on's default.
 
