@@ -1,3 +1,4 @@
+import struct
 import tempfile
 import unittest
 import zipfile
@@ -11,6 +12,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SkinContractTests(unittest.TestCase):
+    def test_visual_baselines_have_expected_dimensions(self):
+        expected = {
+            "1080p-home.png": (1920, 1080),
+            "1080p-settings.png": (1920, 1080),
+            "4k-home.png": (3840, 2160),
+            "4k-settings.png": (3840, 2160),
+        }
+        root = ROOT / "docs" / "visual-baselines"
+        for filename, dimensions in expected.items():
+            data = (root / filename).read_bytes()
+            self.assertEqual(b"\x89PNG\r\n\x1a\n", data[:8])
+            self.assertEqual(dimensions, struct.unpack(">II", data[16:24]))
+
     def test_addon_identity_and_kodi_21_contract(self):
         root = ElementTree.parse(ROOT / "addon.xml").getroot()
         self.assertEqual(root.attrib["id"], "skin.findit")
@@ -53,11 +67,12 @@ class SkinContractTests(unittest.TestCase):
         settings = home[home.index(settings_marker) :]
         self.assertIn("<left>72</left><top>148</top><right>72</right>", settings)
         self.assertIn("LIVE STYLE PREVIEW", settings)
-        self.assertIn("$VAR[FindItAccentNameVar]", settings)
+        self.assertIn("$VAR[FindItAccentShortNameVar]", settings)
+        self.assertIn("$VAR[FindItCaptionFontVar]", settings)
         self.assertIn("Remote focus", settings)
         self.assertIn("Scale, soft halo + accent edge", settings)
         self.assertIn("Control.HasFocus(7100)", settings)
-        self.assertIn("Artwork stays clean. Context sits below.", settings)
+        self.assertIn("Clean artwork. Context below.", settings)
         self.assertNotIn("Find It Original", settings)
         self.assertNotIn('<width>520</width><height>520</height>', settings)
 
@@ -85,7 +100,7 @@ class SkinContractTests(unittest.TestCase):
         title = next(
             control
             for control in hero.findall(".//control[@type='textbox']")
-            if control.findtext("font") == "font_findit_hero_compact"
+            if control.findtext("font") == "$VAR[FindItHeroCompactFontVar]"
         )
         self.assertIsNone(title.find("scroll"))
         self.assertEqual(title.findtext("width"), "730")
@@ -178,6 +193,9 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("<label>BACK</label>", details)
         self.assertNotIn("BACK TO CLOSE", details)
         self.assertIn("<label>MORE OPTIONS</label>", details)
+        root = ElementTree.parse(ROOT / "xml" / "DialogVideoInfo.xml").getroot()
+        more = root.find(".//control[@type='button'][@id='900']")
+        self.assertGreaterEqual(int(more.findtext("width")), 320)
 
     def test_obsidian_crimson_palette(self):
         colors = ElementTree.parse(ROOT / "colors" / "defaults.xml").getroot()
@@ -216,8 +234,42 @@ class SkinContractTests(unittest.TestCase):
             "findit_hide_focus_titles",
             "findit_reduce_motion",
             "findit_hide_hero_plot",
+            "findit_large_text",
+            "findit_enhanced_contrast",
         ):
             self.assertIn(setting, settings)
+
+        variables = (ROOT / "xml" / "Variables.xml").read_text(encoding="utf-8")
+        for variable in (
+            "FindItMutedColorVar",
+            "FindItCardColorVar",
+            "FindItBrandFontVar",
+            "FindItNavFontVar",
+            "FindItHeroFontVar",
+            "FindItHeroCompactFontVar",
+            "FindItShelfFontVar",
+            "FindItMetaFontVar",
+        ):
+            self.assertIn(variable, variables)
+
+    def test_long_labels_and_focus_remain_remote_safe(self):
+        components = (ROOT / "xml" / "Includes_FindIt.xml").read_text(encoding="utf-8")
+        wall = (ROOT / "xml" / "View_500_Wall.xml").read_text(encoding="utf-8")
+        details = (ROOT / "xml" / "DialogVideoInfo.xml").read_text(encoding="utf-8")
+
+        self.assertIn('<control type="textbox">', components)
+        self.assertIn("$INFO[Container($PARAM[list_id]).ListItem.Label]", components)
+        self.assertIn("<scroll>true</scroll>", components)
+        self.assertIn("Control.HasFocus($PARAM[list_id])", components)
+        wall_root = ElementTree.parse(ROOT / "xml" / "View_500_Wall.xml").getroot()
+        wall_panel = wall_root.find(".//control[@type='panel'][@id='500']")
+        self.assertIsNotNone(wall_panel)
+        self.assertGreaterEqual(len(wall_panel.findall("focusedlayout")), 3)
+        details_root = ElementTree.parse(ROOT / "xml" / "DialogVideoInfo.xml").getroot()
+        for control_id in ("8", "11", "10", "6"):
+            control = details_root.find(".//control[@id='{}']".format(control_id))
+            self.assertIsNotNone(control)
+            self.assertIsNotNone(control.find("texturefocus"))
 
     def test_video_info_is_cinematic_and_preserves_native_actions(self):
         root = ElementTree.parse(ROOT / "xml" / "DialogVideoInfo.xml").getroot()

@@ -52,11 +52,20 @@
 					<label>Show plot in spotlight</label><include>DefaultSettingButton</include>
 					<onclick>Skin.ToggleSetting(findit_hide_hero_plot)</onclick><selected>!Skin.HasSetting(findit_hide_hero_plot)</selected>
 				</control>
-				<control type="button" id="647">
+				<control type="radiobutton" id="647">
+					<label>Large text</label><include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(findit_large_text)</onclick><selected>Skin.HasSetting(findit_large_text)</selected>
+				</control>
+				<control type="radiobutton" id="648">
+					<label>Enhanced contrast</label><include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(findit_enhanced_contrast)</onclick><selected>Skin.HasSetting(findit_enhanced_contrast)</selected>
+				</control>
+				<control type="button" id="649">
 					<label>Restore Find It appearance defaults</label><include>DefaultSettingButton</include>
 					<onclick>Skin.Reset(findit_square_cards)</onclick><onclick>Skin.Reset(findit_compact_posters)</onclick>
 					<onclick>Skin.Reset(findit_hide_focus_titles)</onclick><onclick>Skin.Reset(findit_reduce_motion)</onclick>
-					<onclick>Skin.Reset(findit_hide_hero_plot)</onclick><onclick>Skin.SetString(findit_accent,crimson)</onclick>
+					<onclick>Skin.Reset(findit_hide_hero_plot)</onclick><onclick>Skin.Reset(findit_large_text)</onclick>
+					<onclick>Skin.Reset(findit_enhanced_contrast)</onclick><onclick>Skin.SetString(findit_accent,crimson)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="700">

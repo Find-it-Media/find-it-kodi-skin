@@ -178,6 +178,14 @@
 			<filename>NotoSans-Regular.ttf</filename>
 			<size>22</size>
 		</font>
+		<font><name>font_findit_caption</name><filename>NotoSans-Regular.ttf</filename><size>19</size></font>
+		<font><name>font_findit_brand_large</name><filename>NotoSans-Bold.ttf</filename><size>44</size><style>bold uppercase</style></font>
+		<font><name>font_findit_nav_large</name><filename>NotoSans-Bold.ttf</filename><size>28</size><style>bold</style></font>
+		<font><name>font_findit_hero_large</name><filename>NotoSans-Bold.ttf</filename><size>62</size><style>bold</style></font>
+		<font><name>font_findit_hero_compact_large</name><filename>NotoSans-Bold.ttf</filename><size>54</size><style>bold</style></font>
+		<font><name>font_findit_shelf_large</name><filename>NotoSans-Bold.ttf</filename><size>36</size><style>bold</style></font>
+		<font><name>font_findit_meta_large</name><filename>NotoSans-Regular.ttf</filename><size>27</size></font>
+		<font><name>font_findit_caption_large</name><filename>NotoSans-Regular.ttf</filename><size>22</size></font>
 		<font>
 			<name>WeatherTemp</name>
 			<aspect>0.85</aspect>
@@ -324,6 +332,14 @@
 			<size>52</size>
 			<style>bold</style>
 		</font>
+		<font><name>font_findit_brand_large</name><filename>arial.ttf</filename><size>44</size><style>bold</style></font>
+		<font><name>font_findit_nav_large</name><filename>arial.ttf</filename><size>28</size><style>bold</style></font>
+		<font><name>font_findit_hero_large</name><filename>arial.ttf</filename><size>62</size><style>bold</style></font>
+		<font><name>font_findit_hero_compact_large</name><filename>arial.ttf</filename><size>54</size><style>bold</style></font>
+		<font><name>font_findit_shelf_large</name><filename>arial.ttf</filename><size>36</size><style>bold</style></font>
+		<font><name>font_findit_meta_large</name><filename>arial.ttf</filename><size>27</size></font>
+		<font><name>font_findit_caption</name><filename>arial.ttf</filename><size>19</size></font>
+		<font><name>font_findit_caption_large</name><filename>arial.ttf</filename><size>22</size></font>
 		<font>
 			<name>WeatherTemp</name>
 			<aspect>0.75</aspect>

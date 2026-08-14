@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.2.5 - 2026-08-14
+
+- Kept visual baselines and development documentation out of the installable
+  skin archive so documentation edits cannot alter released package bytes.
+
+## 0.2.4 - 2026-08-14
+
+- Widened the Details secondary action so `MORE OPTIONS` remains complete at
+  desktop and TV scaling.
+- Recorded populated-profile directional, context, and information acceptance.
+
+## 0.2.3 - 2026-08-14
+
+- Added a compact TV-caption type scale for the live style preview.
+- Removed 1080p truncation from the accent name, preview copy, and theme chips.
+- Added clean 1080p and 4K visual-regression baselines.
+
+## 0.2.2 - 2026-08-14
+
+- Added large-text and enhanced-contrast appearance modes with reset support.
+- Applied responsive Find It font and contrast variables across Home, media
+  walls, directory chrome, and the details dialog.
+- Added long-label and remote-focus contracts for custom media windows.
+- Confirmed the clean-profile Kodi 21 skin/add-on launch path.
+
 ## 0.2.1 - 2026-08-12
 
 - Removed the remaining blue/orange legacy icon and fanart duplicates.

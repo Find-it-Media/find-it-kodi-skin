@@ -31,12 +31,12 @@
 		</control>
 		<control type="label">
 			<left>116</left><top>34</top><width>500</width><height>52</height>
-			<font>font_findit_brand</font><textcolor>$VAR[FindItAccentColorVar]</textcolor><aligny>center</aligny>
+			<font>$VAR[FindItBrandFontVar]</font><textcolor>$VAR[FindItAccentColorVar]</textcolor><aligny>center</aligny>
 			<label>FIND IT  /  DETAILS</label>
 		</control>
 		<control type="label">
 			<right>62</right><top>42</top><width>420</width><height>42</height>
-			<font>font20_title</font><textcolor>findit_muted</textcolor><align>right</align><aligny>center</aligny>
+			<font>font20_title</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><align>right</align><aligny>center</aligny>
 			<label>BACK</label>
 		</control>
 
@@ -57,18 +57,18 @@
 		<!-- Clear title hierarchy with compact metadata and a readable plot. -->
 		<control type="label">
 			<left>478</left><top>154</top><width>1270</width><height>40</height>
-			<font>font_findit_meta</font><textcolor>$VAR[FindItAccentColorVar]</textcolor>
+			<font>$VAR[FindItMetaFontVar]</font><textcolor>$VAR[FindItAccentColorVar]</textcolor>
 			<label>$INFO[ListItem.TVShowTitle]$INFO[ListItem.Season,  •  SEASON ]$INFO[ListItem.Episode,  •  EPISODE ]</label>
 			<visible>!String.IsEmpty(ListItem.TVShowTitle)</visible>
 		</control>
 		<control type="label">
 			<left>474</left><top>194</top><width>1320</width><height>94</height>
-			<font>font_findit_hero</font><textcolor>white</textcolor>
+			<font>$VAR[FindItHeroFontVar]</font><textcolor>white</textcolor>
 			<label>$INFO[ListItem.Label]</label><scroll>true</scroll>
 		</control>
 		<control type="label">
 			<left>478</left><top>294</top><width>1240</width><height>38</height>
-			<font>font_findit_meta</font><textcolor>findit_muted</textcolor>
+			<font>$VAR[FindItMetaFontVar]</font><textcolor>$VAR[FindItMutedColorVar]</textcolor>
 			<label>$INFO[ListItem.Year]$INFO[ListItem.Duration,  •  ]$INFO[ListItem.Rating,  •  RATING ]$INFO[ListItem.Mpaa,  •  ]</label>
 		</control>
 		<control type="label">
@@ -78,7 +78,7 @@
 		</control>
 		<control type="textbox" id="138">
 			<left>478</left><top>390</top><width>1230</width><height>156</height>
-			<font>font_findit_meta</font><textcolor>white</textcolor>
+			<font>$VAR[FindItMetaFontVar]</font><textcolor>white</textcolor>
 			<label fallback="19055">$INFO[ListItem.Plot]</label>
 		</control>
 
@@ -87,7 +87,7 @@
 			<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
 			<control type="label">
 				<left>478</left><top>550</top><width>420</width><height>32</height>
-				<font>font20_title</font><textcolor>findit_muted</textcolor>
+				<font>font20_title</font><textcolor>$VAR[FindItMutedColorVar]</textcolor>
 				<label>WATCHED  $INFO[ListItem.PercentPlayed]%</label>
 			</control>
 			<control type="progress">
@@ -104,7 +104,7 @@
 			<orientation>horizontal</orientation><itemgap>14</itemgap><align>left</align>
 			<onup>5000</onup><ondown>50</ondown><onleft>5000</onleft><onright>5000</onright>
 			<control type="radiobutton" id="8">
-				<width>264</width><height>64</height><font>font_findit_nav</font>
+				<width>264</width><height>64</height><font>$VAR[FindItNavFontVar]</font>
 				<align>center</align><aligny>center</aligny><textoffsetx>12</textoffsetx>
 				<texturefocus colordiffuse="FFFFFFFF">colors/white.png</texturefocus>
 				<texturenofocus colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texturenofocus>
@@ -113,30 +113,30 @@
 				<selected>String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set)</selected>
 			</control>
 			<control type="button" id="11">
-				<width>214</width><height>64</height><font>font_findit_nav</font><align>center</align><aligny>center</aligny>
+				<width>214</width><height>64</height><font>$VAR[FindItNavFontVar]</font><align>center</align><aligny>center</aligny>
 				<texturefocus colordiffuse="FFFFFFFF">colors/white.png</texturefocus>
-				<texturenofocus colordiffuse="findit_card">colors/white.png</texturenofocus>
+				<texturenofocus colordiffuse="$VAR[FindItCardColorVar]">colors/white.png</texturenofocus>
 				<focusedcolor>FF101113</focusedcolor><textcolor>white</textcolor><label>TRAILER</label>
 				<visible>Control.IsEnabled(11) + !String.IsEmpty(ListItem.Trailer)</visible>
 			</control>
 			<control type="button" id="900">
-				<width>214</width><height>64</height><font>font_findit_nav</font><align>center</align><aligny>center</aligny>
+				<width>320</width><height>64</height><font>$VAR[FindItNavFontVar]</font><align>center</align><aligny>center</aligny>
 				<texturefocus colordiffuse="FFFFFFFF">colors/white.png</texturefocus>
-				<texturenofocus colordiffuse="findit_card">colors/white.png</texturenofocus>
+				<texturenofocus colordiffuse="$VAR[FindItCardColorVar]">colors/white.png</texturenofocus>
 				<focusedcolor>FF101113</focusedcolor><textcolor>white</textcolor><label>MORE OPTIONS</label>
 				<onclick>Action(ContextMenu)</onclick>
 			</control>
 			<control type="button" id="10">
-				<width>214</width><height>64</height><font>font_findit_nav</font><align>center</align><aligny>center</aligny>
+				<width>214</width><height>64</height><font>$VAR[FindItNavFontVar]</font><align>center</align><aligny>center</aligny>
 				<texturefocus colordiffuse="FFFFFFFF">colors/white.png</texturefocus>
 				<texturenofocus colordiffuse="FF101113">colors/white.png</texturenofocus>
 				<focusedcolor>FF101113</focusedcolor><textcolor>white</textcolor><label>ARTWORK</label>
 				<visible>Control.IsEnabled(10)</visible>
 			</control>
 			<control type="button" id="6">
-				<width>214</width><height>64</height><font>font_findit_nav</font><align>center</align><aligny>center</aligny>
+				<width>214</width><height>64</height><font>$VAR[FindItNavFontVar]</font><align>center</align><aligny>center</aligny>
 				<texturefocus colordiffuse="FFFFFFFF">colors/white.png</texturefocus>
-				<texturenofocus colordiffuse="findit_card">colors/white.png</texturenofocus>
+				<texturenofocus colordiffuse="$VAR[FindItCardColorVar]">colors/white.png</texturenofocus>
 				<focusedcolor>FF101113</focusedcolor><textcolor>white</textcolor><label>REFRESH</label>
 				<visible>Control.IsEnabled(6)</visible>
 			</control>
@@ -145,7 +145,7 @@
 		<!-- Kodi populates container 50 with cast or collection items. -->
 		<control type="label">
 			<left>68</left><top>744</top><width>1100</width><height>44</height>
-			<font>font_findit_shelf</font><textcolor>white</textcolor><label>CAST &amp; COLLECTION</label>
+			<font>$VAR[FindItShelfFontVar]</font><textcolor>white</textcolor><label>CAST &amp; COLLECTION</label>
 			<visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
 		</control>
 		<control type="panel" id="50">
@@ -165,7 +165,7 @@
 				</control>
 				<control type="label">
 					<left>8</left><top>194</top><width>190</width><height>26</height>
-					<font>font20_title</font><textcolor>findit_muted</textcolor><align>center</align><label>$INFO[ListItem.Label2]</label>
+					<font>font20_title</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><align>center</align><label>$INFO[ListItem.Label2]</label>
 				</control>
 			</itemlayout>
 			<focusedlayout width="218" height="230">
@@ -186,7 +186,7 @@
 					</control>
 					<control type="label">
 						<left>8</left><top>194</top><width>190</width><height>26</height>
-						<font>font20_title</font><textcolor>findit_muted</textcolor><align>center</align><label>$INFO[ListItem.Label2]</label><scroll>true</scroll>
+						<font>font20_title</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><align>center</align><label>$INFO[ListItem.Label2]</label><scroll>true</scroll>
 					</control>
 				</control>
 			</focusedlayout>
@@ -194,7 +194,7 @@
 
 		<control type="label">
 			<left>68</left><bottom>26</bottom><width>1500</width><height>34</height>
-			<font>font20_title</font><textcolor>findit_muted</textcolor>
+			<font>font20_title</font><textcolor>$VAR[FindItMutedColorVar]</textcolor>
 			<label>$INFO[ListItem.Director,DIRECTED BY  ]$INFO[ListItem.Writer,  •  WRITTEN BY  ]</label>
 		</control>
 		<include condition="Skin.HasSetting(touchmode)">TouchBackButton</include>
