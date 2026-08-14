@@ -49,6 +49,7 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("addon_id=pvr.iptvsimple", home)
         self.assertIn("addon_id=script.trakt", home)
         self.assertIn("addon_id=service.tvtunes", home)
+        self.assertIn("addon_id=plugin.video.tidb", home)
         for section in ids:
             self.assertIn("ListItem.Property(id),{})".format(section), home)
         self.assertIn("FIND IT", home)

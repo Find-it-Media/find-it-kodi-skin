@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 - 2026-08-14
+
+- Added TheIntroDB to the Live TV playback-tools row with a dedicated remote
+  action for intro, recap, credits, and preview skipping.
+- Rebalanced the enhancement row to four equal cards without exceeding the
+  established safe area.
+
 ## 0.3.0 - 2026-08-14
 
 - Added Live TV as a first-class top navigation destination.

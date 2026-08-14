@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/releases/download/v1.0.2/repository.findit-1.0.2.zip"><strong>Install the Find It repository</strong></a>
+  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/releases/download/v1.1.1/repository.findit-1.1.1.zip"><strong>Install the Find It repository</strong></a>
   · <a href="https://github.com/Find-it-Media/find-it-kodi-skin/releases/latest">Direct skin ZIP</a>
   · <a href="docs/DESIGN_SYSTEM.md">Design system</a>
   · <a href="docs/ROADMAP.md">Roadmap</a>
@@ -71,17 +71,17 @@ Install the Find It repository ZIP once, then choose **Install from repository
 → Find It Repository → Look and feel → Skin → Find It**. Kodi can discover
 future skin releases through the same source.
 
-**[Download the Find It Repository ZIP](https://github.com/Find-it-Media/find-it-kodi-repository/releases/download/v1.0.2/repository.findit-1.0.2.zip)**
+**[Download the Find It Repository ZIP](https://github.com/Find-it-Media/find-it-kodi-repository/releases/download/v1.1.1/repository.findit-1.1.1.zip)**
 · [View its source and verification details](https://github.com/Find-it-Media/find-it-kodi-repository)
 
 ### Direct ZIP
 
-1. Download `skin.findit-0.3.0.zip` from the
+1. Download `skin.findit-0.3.1.zip` from the
    [latest release](https://github.com/Find-it-Media/find-it-kodi-skin/releases/latest).
 2. In Kodi 21, open **Add-ons → Install from zip file**.
 3. Select the ZIP and accept Kodi's prompt to switch skins.
 
-Version 0.3.0 is a preview intended for Kodi 21.
+Version 0.3.1 is a preview intended for Kodi 21.
 
 ## Personalise it
 
