@@ -26,7 +26,7 @@ Find It replaces Kodi's visible browsing experience with an original streaming
 interface while retaining complete Kodi 21 system-window coverage through an
 attributed Estuary compatibility foundation.
 
-- Home, Shows, Movies, Lists and Settings navigation.
+- Home, Shows, Movies, Lists, Live TV and Settings navigation.
 - Five-item cinematic spotlight with word-safe long titles.
 - Ten reusable manifest-aware Home shelves.
 - Rounded poster and landscape cards with restrained focus lift.
@@ -76,12 +76,12 @@ future skin releases through the same source.
 
 ### Direct ZIP
 
-1. Download `skin.findit-0.2.5.zip` from the
+1. Download `skin.findit-0.3.0.zip` from the
    [latest release](https://github.com/Find-it-Media/find-it-kodi-skin/releases/latest).
 2. In Kodi 21, open **Add-ons → Install from zip file**.
 3. Select the ZIP and accept Kodi's prompt to switch skins.
 
-Version 0.2.5 is a preview intended for Kodi 21.
+Version 0.3.0 is a preview intended for Kodi 21.
 
 ## Personalise it
 
@@ -101,7 +101,8 @@ treatment before you return to browsing.
 
 The UI uses three related header tiers:
 
-1. **Home surfaces** carry global Home / Shows / Movies / Lists / Settings nav.
+1. **Home surfaces** carry global Home / Shows / Movies / Lists / Live TV /
+   Settings navigation.
 2. **Search and media directories** carry a focused title, item count and an
    explicit Back card.
 3. **Details** carries the same Find It lockup with one unambiguous Back action.
@@ -113,7 +114,7 @@ That keeps focused tasks quiet without making them feel like a different app.
 ```bash
 python3 -m unittest discover -s tests -v
 python3 tools/build_zip.py
-unzip -t dist/skin.findit-0.2.5.zip
+unzip -t dist/skin.findit-0.3.0.zip
 ```
 
 Start with the [vision](docs/VISION.md), [design system](docs/DESIGN_SYSTEM.md),

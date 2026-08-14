@@ -43,7 +43,12 @@ class SkinContractTests(unittest.TestCase):
         menu = root.find(".//control[@type='fixedlist'][@id='9000']")
         self.assertIsNotNone(menu)
         ids = [item.find("property[@name='id']").text for item in menu.findall("./content/item")]
-        self.assertEqual(ids, ["home", "shows", "movies", "lists", "settings"])
+        self.assertEqual(ids, ["home", "shows", "movies", "lists", "livetv", "settings"])
+        self.assertIn("ActivateWindow(TVChannels)", home)
+        self.assertIn("ActivateWindow(TVGuide)", home)
+        self.assertIn("addon_id=pvr.iptvsimple", home)
+        self.assertIn("addon_id=script.trakt", home)
+        self.assertIn("addon_id=service.tvtunes", home)
         for section in ids:
             self.assertIn("ListItem.Property(id),{})".format(section), home)
         self.assertIn("FIND IT", home)
@@ -52,7 +57,7 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("ActivateWindow(shutdownmenu)", home)
         self.assertIn("icons/power.png", home)
         self.assertIn("<onleft>9100</onleft><onright>9000</onright>", home)
-        self.assertIn('<onright condition="Container(9000).HasFocus(4)">9100</onright>', home)
+        self.assertIn('<onright condition="Container(9000).HasFocus(5)">9100</onright>', home)
         self.assertIn('<onleft condition="Container(9000).HasFocus(0)">9101</onleft>', home)
         self.assertIn("Control.HasFocus(9100)", home)
         self.assertIn("Control.HasFocus(9101)", home)

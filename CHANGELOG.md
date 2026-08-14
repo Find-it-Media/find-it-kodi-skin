@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 - 2026-08-14
+
+- Added Live TV as a first-class top navigation destination.
+- Added an original remote-first PVR launch surface for channels, guide,
+  recordings, timers, IPTV Simple setup, official Trakt, and TVTunes.
+- Added the integration hub to the Find It settings landing page and kept its
+  menu/preview panels aligned after the fifth action was introduced.
+
 ## 0.2.5 - 2026-08-14
 
 - Kept visual baselines and development documentation out of the installable
