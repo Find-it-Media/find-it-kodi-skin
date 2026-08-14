@@ -33,6 +33,11 @@ prioritise their respective media; Lists combines curated poster shelves with
 genre, Smart Pick, favourite, and provider entry points; Settings exposes skin,
 add-on, and Kodi controls without media clutter.
 
+The Live TV destination also exposes optional playback services through Find
+It's allowlisted integration route: official Trakt, TVTunes, and TheIntroDB.
+TheIntroDB owns its skip overlay, network calls, privacy controls, and settings;
+the skin only launches installation or configuration.
+
 `Includes_FindIt.xml` owns the reusable hero, poster shelf, landscape shelf,
 permanently labelled discovery shelf, section scroller, and transition
 components. `Home.xml` supplies only section composition, content paths,
