@@ -26,7 +26,7 @@ add-on.
 
 ## Interaction model
 
-Home uses a horizontal Home / Shows / Movies / Lists / Settings menu. Moving
+Home uses a horizontal Home / Shows / Movies / Lists / Live TV / Settings menu. Moving
 down enters the active section's spotlight and then its vertically stacked,
 horizontally scrolling shelves. Home contains ten shelves; Shows and Movies
 prioritise their respective media; Lists combines curated poster shelves with

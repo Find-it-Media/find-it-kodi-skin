@@ -46,18 +46,19 @@
 		<control type="fixedlist" id="9000">
 			<left>348</left>
 			<top>24</top>
-			<width>780</width>
+			<width>900</width>
 			<height>62</height>
 			<orientation>horizontal</orientation>
 			<focusposition>0</focusposition>
 			<movement>4</movement>
 			<scrolltime tween="sine" easing="out">160</scrolltime>
 			<onleft condition="Container(9000).HasFocus(0)">9101</onleft>
-			<onright condition="Container(9000).HasFocus(4)">9100</onright>
+			<onright condition="Container(9000).HasFocus(5)">9100</onright>
 			<ondown condition="String.IsEqual(Container(9000).ListItem.Property(id),home)">3100</ondown>
 			<ondown condition="String.IsEqual(Container(9000).ListItem.Property(id),shows)">4100</ondown>
 			<ondown condition="String.IsEqual(Container(9000).ListItem.Property(id),movies)">5100</ondown>
 			<ondown condition="String.IsEqual(Container(9000).ListItem.Property(id),lists)">6100</ondown>
+			<ondown condition="String.IsEqual(Container(9000).ListItem.Property(id),livetv)">8100</ondown>
 			<ondown condition="String.IsEqual(Container(9000).ListItem.Property(id),settings)">7100</ondown>
 			<onup>9000</onup>
 			<itemlayout width="146" height="60">
@@ -98,6 +99,7 @@
 				<item><label>Shows</label><onclick>SetFocus(4100)</onclick><property name="id">shows</property></item>
 				<item><label>Movies</label><onclick>SetFocus(5100)</onclick><property name="id">movies</property></item>
 				<item><label>Lists</label><onclick>SetFocus(6100)</onclick><property name="id">lists</property></item>
+				<item><label>Live TV</label><onclick>SetFocus(8100)</onclick><property name="id">livetv</property></item>
 				<item><label>Settings</label><onclick>SetFocus(7100)</onclick><property name="id">settings</property></item>
 			</content>
 		</control>
@@ -250,6 +252,30 @@
 			</control>
 		</control>
 
+		<!-- LIVE TV: a first-class remote surface backed by Kodi PVR. -->
+		<control type="group" id="8000">
+			<left>72</left><top>148</top><right>72</right><bottom>72</bottom>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(id),livetv)</visible>
+			<include>FindItOpenClose</include>
+			<control type="label"><left>0</left><top>12</top><width>1100</width><height>72</height><font>$VAR[FindItHeroFontVar]</font><textcolor>white</textcolor><label>Live TV, without the clutter.</label></control>
+			<control type="label"><left>2</left><top>92</top><width>1300</width><height>48</height><font>$VAR[FindItMetaFontVar]</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><label>Channels, guide, recordings and timers — powered by Kodi PVR.</label></control>
+			<control type="grouplist" id="8090">
+				<left>0</left><top>188</top><width>1776</width><height>216</height><orientation>horizontal</orientation><itemgap>18</itemgap>
+				<control type="button" id="8100"><width>338</width><height>196</height><font>$VAR[FindItShelfFontVar]</font><label>CHANNELS</label><label2>WATCH LIVE  ›</label2><align>left</align><aligny>bottom</aligny><textoffsetx>24</textoffsetx><textoffsety>24</textoffsety><texturefocus colordiffuse="$VAR[FindItAccentColorVar]" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>9000</onup><ondown>8150</ondown><onclick>ActivateWindow(TVChannels)</onclick></control>
+				<control type="button" id="8110"><width>338</width><height>196</height><font>$VAR[FindItShelfFontVar]</font><label>GUIDE</label><label2>WHAT'S ON  ›</label2><align>left</align><aligny>bottom</aligny><textoffsetx>24</textoffsetx><textoffsety>24</textoffsety><texturefocus colordiffuse="$VAR[FindItAccentColorVar]" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>9000</onup><ondown>8150</ondown><onclick>ActivateWindow(TVGuide)</onclick></control>
+				<control type="button" id="8120"><width>338</width><height>196</height><font>$VAR[FindItShelfFontVar]</font><label>RECORDINGS</label><label2>YOUR LIBRARY  ›</label2><align>left</align><aligny>bottom</aligny><textoffsetx>24</textoffsetx><textoffsety>24</textoffsety><texturefocus colordiffuse="$VAR[FindItAccentColorVar]" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>9000</onup><ondown>8160</ondown><onclick>ActivateWindow(TVRecordings)</onclick></control>
+				<control type="button" id="8130"><width>338</width><height>196</height><font>$VAR[FindItShelfFontVar]</font><label>TIMERS</label><label2>SCHEDULE  ›</label2><align>left</align><aligny>bottom</aligny><textoffsetx>24</textoffsetx><textoffsety>24</textoffsety><texturefocus colordiffuse="$VAR[FindItAccentColorVar]" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>9000</onup><ondown>8160</ondown><onclick>ActivateWindow(TVTimers)</onclick></control>
+				<control type="button" id="8140"><width>338</width><height>196</height><font>$VAR[FindItShelfFontVar]</font><label>PVR SETUP</label><label2>INSTALL + CONFIGURE  ›</label2><align>left</align><aligny>bottom</aligny><textoffsetx>24</textoffsetx><textoffsety>24</textoffsety><texturefocus colordiffuse="$VAR[FindItAccentColorVar]" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>9000</onup><ondown>8160</ondown><onclick>RunPlugin(plugin://plugin.video.findit/?action=integration_action&amp;addon_id=pvr.iptvsimple)</onclick></control>
+			</control>
+			<control type="label"><left>0</left><top>448</top><width>800</width><height>52</height><font>$VAR[FindItShelfFontVar]</font><textcolor>white</textcolor><label>ENHANCE YOUR LIBRARY</label></control>
+			<control type="grouplist" id="8091">
+				<left>0</left><top>520</top><width>1776</width><height>120</height><orientation>horizontal</orientation><itemgap>18</itemgap>
+				<control type="button" id="8150"><width>570</width><height>110</height><font>$VAR[FindItNavFontVar]</font><label>Official Trakt</label><label2>WATCH PROGRESS + SCROBBLING  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>8100</onup><ondown>9000</ondown><onclick>RunPlugin(plugin://plugin.video.findit/?action=integration_action&amp;addon_id=script.trakt)</onclick></control>
+				<control type="button" id="8160"><width>570</width><height>110</height><font>$VAR[FindItNavFontVar]</font><label>TVTunes</label><label2>LIBRARY THEME AUDIO  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>8120</onup><ondown>9000</ondown><onclick>RunPlugin(plugin://plugin.video.findit/?action=integration_action&amp;addon_id=service.tvtunes)</onclick></control>
+				<control type="button" id="8170"><width>570</width><height>110</height><font>$VAR[FindItNavFontVar]</font><label>All integrations</label><label2>STATUS + SETTINGS  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>8140</onup><ondown>9000</ondown><onclick>ActivateWindow(Videos,plugin://plugin.video.findit/?action=integrations,return)</onclick></control>
+			</control>
+		</control>
+
 		<!-- SETTINGS: intentionally restrained and direct. -->
 		<control type="group" id="7000">
 			<left>72</left><top>148</top><right>72</right><bottom>72</bottom>
@@ -259,20 +285,22 @@
 			<control type="label"><left>2</left><top>92</top><width>1050</width><height>48</height><font>$VAR[FindItMetaFontVar]</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><label>Appearance, content, playback and system controls.</label></control>
 			<!-- Focus is a brighter row plus a conventional lower accent edge. -->
 			<control type="grouplist" id="7090">
-				<left>0</left><top>188</top><width>672</width><height>384</height><orientation>vertical</orientation><itemgap>16</itemgap>
+				<left>0</left><top>188</top><width>672</width><height>484</height><orientation>vertical</orientation><itemgap>16</itemgap>
 				<control type="button" id="7100"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Skin appearance</label><label2>COLOUR + LAYOUT  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>9000</onup><ondown>7110</ondown><onclick>ActivateWindow(skinsettings)</onclick></control>
-				<control type="button" id="7110"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Find It add-on</label><label2>CONTENT + PLAYBACK  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>7100</onup><ondown>7120</ondown><onclick>Addon.OpenSettings(plugin.video.findit)</onclick></control>
-				<control type="button" id="7120"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Kodi system</label><label2>SERVICES + DEVICES  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>7110</onup><ondown>7130</ondown><onclick>ActivateWindow(settings)</onclick></control>
+				<control type="button" id="7110"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Find It add-on</label><label2>CONTENT + PLAYBACK  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>7100</onup><ondown>7140</ondown><onclick>Addon.OpenSettings(plugin.video.findit)</onclick></control>
+				<control type="button" id="7140"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Integrations</label><label2>PVR + TRAKT + TVTUNES  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>7110</onup><ondown>7120</ondown><onclick>ActivateWindow(Videos,plugin://plugin.video.findit/?action=integrations,return)</onclick></control>
+				<control type="button" id="7120"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Kodi system</label><label2>SERVICES + DEVICES  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>7140</onup><ondown>7130</ondown><onclick>ActivateWindow(settings)</onclick></control>
 				<control type="button" id="7130"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Search Find It</label><label2>MOVIES + SHOWS  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>7120</onup><ondown>9000</ondown><onclick>ActivateWindow(Videos,plugin://plugin.video.findit/?action=search_menu,return)</onclick></control>
 			</control>
 			<control type="image"><left>18</left><top>268</top><width>630</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture><visible>Control.HasFocus(7100)</visible></control>
 			<control type="image"><left>18</left><top>368</top><width>630</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture><visible>Control.HasFocus(7110)</visible></control>
-			<control type="image"><left>18</left><top>468</top><width>630</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture><visible>Control.HasFocus(7120)</visible></control>
-			<control type="image"><left>18</left><top>568</top><width>630</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture><visible>Control.HasFocus(7130)</visible></control>
+			<control type="image"><left>18</left><top>468</top><width>630</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture><visible>Control.HasFocus(7140)</visible></control>
+			<control type="image"><left>18</left><top>568</top><width>630</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture><visible>Control.HasFocus(7120)</visible></control>
+			<control type="image"><left>18</left><top>668</top><width>630</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture><visible>Control.HasFocus(7130)</visible></control>
 			<!-- The preview is a literal miniature of the media-card and focus system. -->
 			<control type="group">
-				<left>696</left><top>188</top><width>1044</width><height>384</height>
-				<control type="image"><left>0</left><top>0</top><width>1044</width><height>384</height><texture colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texture></control>
+				<left>696</left><top>188</top><width>1044</width><height>484</height>
+				<control type="image"><left>0</left><top>0</top><width>1044</width><height>484</height><texture colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texture></control>
 				<control type="label"><left>30</left><top>20</top><width>430</width><height>36</height><font>$VAR[FindItNavFontVar]</font><textcolor>white</textcolor><label>LIVE STYLE PREVIEW</label></control>
 				<control type="image"><left>782</left><top>29</top><width>14</width><height>14</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture></control>
 				<control type="label"><left>810</left><top>20</top><width>204</width><height>36</height><font>$VAR[FindItMetaFontVar]</font><textcolor>white</textcolor><align>right</align><label>$VAR[FindItAccentShortNameVar]</label></control>
