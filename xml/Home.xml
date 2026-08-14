@@ -18,6 +18,11 @@
 			<height>108</height>
 			<texture colordiffuse="F5101113">colors/white.png</texture>
 		</control>
+		<control type="image">
+			<left>0</left><top>0</top><width>1920</width><height>1080</height>
+			<texture colordiffuse="52000000">colors/white.png</texture>
+			<visible>Skin.HasSetting(findit_enhanced_contrast)</visible>
+		</control>
 
 		<!-- Find It brand and primary horizontal navigation. -->
 		<control type="image">
@@ -33,7 +38,7 @@
 			<top>23</top>
 			<width>178</width>
 			<height>58</height>
-			<font>font_findit_brand</font>
+			<font>$VAR[FindItBrandFontVar]</font>
 			<textcolor>$VAR[FindItAccentColorVar]</textcolor>
 			<aligny>center</aligny>
 			<label>FIND IT</label>
@@ -61,8 +66,8 @@
 					<top>2</top>
 					<width>130</width>
 					<height>54</height>
-					<font>font_findit_nav</font>
-					<textcolor>findit_muted</textcolor>
+					<font>$VAR[FindItNavFontVar]</font>
+					<textcolor>$VAR[FindItMutedColorVar]</textcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<label>$INFO[ListItem.Label]</label>
@@ -81,7 +86,7 @@
 					<top>2</top>
 					<width>130</width>
 					<height>54</height>
-					<font>font_findit_nav</font>
+					<font>$VAR[FindItNavFontVar]</font>
 					<textcolor>white</textcolor>
 					<align>center</align>
 					<aligny>center</aligny>
@@ -102,7 +107,7 @@
 			<left>1722</left><top>25</top><width>56</width><height>56</height>
 			<label></label><font></font>
 			<texturefocus colordiffuse="$VAR[FindItAccentColorVar]">buttons/button-nofo.png</texturefocus>
-			<texturenofocus colordiffuse="findit_card">buttons/button-nofo.png</texturenofocus>
+			<texturenofocus colordiffuse="$VAR[FindItCardColorVar]">buttons/button-nofo.png</texturenofocus>
 			<onclick>ActivateWindow(Videos,plugin://plugin.video.findit/?action=search_menu,return)</onclick>
 			<onleft>9000</onleft><onright>9101</onright><onup>9000</onup><ondown>9000</ondown>
 		</control>
@@ -119,7 +124,7 @@
 			<left>1792</left><top>25</top><width>56</width><height>56</height>
 			<label></label><font></font>
 			<texturefocus colordiffuse="$VAR[FindItAccentColorVar]">buttons/button-nofo.png</texturefocus>
-			<texturenofocus colordiffuse="findit_card">buttons/button-nofo.png</texturenofocus>
+			<texturenofocus colordiffuse="$VAR[FindItCardColorVar]">buttons/button-nofo.png</texturenofocus>
 			<onclick>ActivateWindow(shutdownmenu)</onclick>
 			<onleft>9100</onleft><onright>9000</onright><onup>9000</onup><ondown>9000</ondown>
 		</control>
@@ -250,15 +255,15 @@
 			<left>72</left><top>148</top><right>72</right><bottom>72</bottom>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(id),settings)</visible>
 			<include>FindItOpenClose</include>
-			<control type="label"><left>0</left><top>12</top><width>1100</width><height>72</height><font>font_findit_hero</font><textcolor>white</textcolor><label>Make Find It yours.</label></control>
-			<control type="label"><left>2</left><top>92</top><width>1050</width><height>48</height><font>font_findit_meta</font><textcolor>findit_muted</textcolor><label>Appearance, content, playback and system controls.</label></control>
+			<control type="label"><left>0</left><top>12</top><width>1100</width><height>72</height><font>$VAR[FindItHeroFontVar]</font><textcolor>white</textcolor><label>Make Find It yours.</label></control>
+			<control type="label"><left>2</left><top>92</top><width>1050</width><height>48</height><font>$VAR[FindItMetaFontVar]</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><label>Appearance, content, playback and system controls.</label></control>
 			<!-- Focus is a brighter row plus a conventional lower accent edge. -->
 			<control type="grouplist" id="7090">
 				<left>0</left><top>188</top><width>672</width><height>384</height><orientation>vertical</orientation><itemgap>16</itemgap>
-				<control type="button" id="7100"><width>666</width><height>84</height><font>font_findit_nav</font><label>Skin appearance</label><label2>COLOUR + LAYOUT  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="findit_card" border="21">buttons/button-nofo.png</texturenofocus><onup>9000</onup><ondown>7110</ondown><onclick>ActivateWindow(skinsettings)</onclick></control>
-				<control type="button" id="7110"><width>666</width><height>84</height><font>font_findit_nav</font><label>Find It add-on</label><label2>CONTENT + PLAYBACK  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="findit_card" border="21">buttons/button-nofo.png</texturenofocus><onup>7100</onup><ondown>7120</ondown><onclick>Addon.OpenSettings(plugin.video.findit)</onclick></control>
-				<control type="button" id="7120"><width>666</width><height>84</height><font>font_findit_nav</font><label>Kodi system</label><label2>SERVICES + DEVICES  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="findit_card" border="21">buttons/button-nofo.png</texturenofocus><onup>7110</onup><ondown>7130</ondown><onclick>ActivateWindow(settings)</onclick></control>
-				<control type="button" id="7130"><width>666</width><height>84</height><font>font_findit_nav</font><label>Search Find It</label><label2>MOVIES + SHOWS  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="findit_card" border="21">buttons/button-nofo.png</texturenofocus><onup>7120</onup><ondown>9000</ondown><onclick>ActivateWindow(Videos,plugin://plugin.video.findit/?action=search_menu,return)</onclick></control>
+				<control type="button" id="7100"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Skin appearance</label><label2>COLOUR + LAYOUT  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>9000</onup><ondown>7110</ondown><onclick>ActivateWindow(skinsettings)</onclick></control>
+				<control type="button" id="7110"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Find It add-on</label><label2>CONTENT + PLAYBACK  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>7100</onup><ondown>7120</ondown><onclick>Addon.OpenSettings(plugin.video.findit)</onclick></control>
+				<control type="button" id="7120"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Kodi system</label><label2>SERVICES + DEVICES  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>7110</onup><ondown>7130</ondown><onclick>ActivateWindow(settings)</onclick></control>
+				<control type="button" id="7130"><width>666</width><height>84</height><font>$VAR[FindItNavFontVar]</font><label>Search Find It</label><label2>MOVIES + SHOWS  ›</label2><textoffsetx>26</textoffsetx><texturefocus colordiffuse="FF292A2F" border="21">buttons/button-nofo.png</texturefocus><texturenofocus colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texturenofocus><onup>7120</onup><ondown>9000</ondown><onclick>ActivateWindow(Videos,plugin://plugin.video.findit/?action=search_menu,return)</onclick></control>
 			</control>
 			<control type="image"><left>18</left><top>268</top><width>630</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture><visible>Control.HasFocus(7100)</visible></control>
 			<control type="image"><left>18</left><top>368</top><width>630</width><height>4</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture><visible>Control.HasFocus(7110)</visible></control>
@@ -267,10 +272,10 @@
 			<!-- The preview is a literal miniature of the media-card and focus system. -->
 			<control type="group">
 				<left>696</left><top>188</top><width>1044</width><height>384</height>
-				<control type="image"><left>0</left><top>0</top><width>1044</width><height>384</height><texture colordiffuse="findit_card" border="21">buttons/button-nofo.png</texture></control>
-				<control type="label"><left>30</left><top>20</top><width>430</width><height>36</height><font>font_findit_nav</font><textcolor>white</textcolor><label>LIVE STYLE PREVIEW</label></control>
-				<control type="image"><left>780</left><top>27</top><width>18</width><height>18</height><texture colordiffuse="$VAR[FindItAccentColorVar]" border="9">buttons/button-nofo.png</texture></control>
-				<control type="label"><left>810</left><top>20</top><width>204</width><height>36</height><font>font_findit_meta</font><textcolor>white</textcolor><align>right</align><label>$VAR[FindItAccentNameVar]</label></control>
+				<control type="image"><left>0</left><top>0</top><width>1044</width><height>384</height><texture colordiffuse="$VAR[FindItCardColorVar]" border="21">buttons/button-nofo.png</texture></control>
+				<control type="label"><left>30</left><top>20</top><width>430</width><height>36</height><font>$VAR[FindItNavFontVar]</font><textcolor>white</textcolor><label>LIVE STYLE PREVIEW</label></control>
+				<control type="image"><left>782</left><top>29</top><width>14</width><height>14</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture></control>
+				<control type="label"><left>810</left><top>20</top><width>204</width><height>36</height><font>$VAR[FindItMetaFontVar]</font><textcolor>white</textcolor><align>right</align><label>$VAR[FindItAccentShortNameVar]</label></control>
 
 				<!-- Neighbour card. -->
 				<control type="image"><left>30</left><top>96</top><width>132</width><height>198</height><aspectratio>scale</aspectratio><texture diffuse="findit-poster-mask.png">findit-hero-v2.png</texture></control>
@@ -280,16 +285,16 @@
 				<control type="image"><left>190</left><top>306</top><width>138</width><height>5</height><texture colordiffuse="$VAR[FindItAccentColorVar]">colors/white.png</texture></control>
 				<control type="image"><left>356</left><top>96</top><width>132</width><height>198</height><aspectratio>scale</aspectratio><texture diffuse="findit-poster-mask.png">findit-hero-v2.png</texture></control>
 
-				<control type="label"><left>534</left><top>100</top><width>450</width><height>40</height><font>font_findit_nav</font><textcolor>white</textcolor><label>Remote focus</label></control>
-				<control type="label"><left>534</left><top>142</top><width>450</width><height>38</height><font>font_findit_meta</font><textcolor>findit_muted</textcolor><label>Scale, soft halo + accent edge</label></control>
-				<control type="image"><left>534</left><top>196</top><width>132</width><height>42</height><texture colordiffuse="FF292A2F">colors/white.png</texture></control>
-				<control type="label"><left>534</left><top>196</top><width>132</width><height>42</height><font>font_findit_meta</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>OBSIDIAN</label></control>
-				<control type="image"><left>680</left><top>196</top><width>152</width><height>42</height><texture colordiffuse="FF292A2F">colors/white.png</texture></control>
-				<control type="label"><left>680</left><top>196</top><width>152</width><height>42</height><font>font_findit_meta</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>ROUNDED</label></control>
-				<control type="image"><left>846</left><top>196</top><width>152</width><height>42</height><texture colordiffuse="FF292A2F">colors/white.png</texture></control>
-				<control type="label"><left>846</left><top>196</top><width>152</width><height>42</height><font>font_findit_meta</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>TV FIRST</label></control>
-				<control type="label"><left>534</left><top>270</top><width>450</width><height>34</height><font>font_findit_meta</font><textcolor>white</textcolor><label>Focused item</label></control>
-				<control type="label"><left>534</left><top>306</top><width>450</width><height>34</height><font>font_findit_meta</font><textcolor>findit_muted</textcolor><label>Artwork stays clean. Context sits below.</label></control>
+				<control type="label"><left>534</left><top>100</top><width>450</width><height>40</height><font>$VAR[FindItNavFontVar]</font><textcolor>white</textcolor><label>Remote focus</label></control>
+				<control type="label"><left>534</left><top>142</top><width>464</width><height>38</height><font>$VAR[FindItCaptionFontVar]</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><label>Scale, soft halo + accent edge</label></control>
+				<control type="image"><left>534</left><top>196</top><width>142</width><height>42</height><texture colordiffuse="FF292A2F">colors/white.png</texture></control>
+				<control type="label"><left>534</left><top>196</top><width>142</width><height>42</height><font>$VAR[FindItCaptionFontVar]</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>OBSIDIAN</label></control>
+				<control type="image"><left>690</left><top>196</top><width>148</width><height>42</height><texture colordiffuse="FF292A2F">colors/white.png</texture></control>
+				<control type="label"><left>690</left><top>196</top><width>148</width><height>42</height><font>$VAR[FindItCaptionFontVar]</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>ROUNDED</label></control>
+				<control type="image"><left>852</left><top>196</top><width>146</width><height>42</height><texture colordiffuse="FF292A2F">colors/white.png</texture></control>
+				<control type="label"><left>852</left><top>196</top><width>146</width><height>42</height><font>$VAR[FindItCaptionFontVar]</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>TV FIRST</label></control>
+				<control type="label"><left>534</left><top>270</top><width>450</width><height>34</height><font>$VAR[FindItMetaFontVar]</font><textcolor>white</textcolor><label>Focused item</label></control>
+				<control type="label"><left>534</left><top>306</top><width>464</width><height>34</height><font>$VAR[FindItCaptionFontVar]</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><label>Clean artwork. Context below.</label></control>
 			</control>
 		</control>
 	</controls>

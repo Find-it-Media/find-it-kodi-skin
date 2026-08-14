@@ -12,6 +12,48 @@
 		<value condition="String.IsEqual(Skin.String(findit_accent),amber)">Cinema amber</value>
 		<value>Cinematic crimson</value>
 	</variable>
+	<variable name="FindItAccentShortNameVar">
+		<value condition="String.IsEqual(Skin.String(findit_accent),white)">White</value>
+		<value condition="String.IsEqual(Skin.String(findit_accent),blue)">Blue</value>
+		<value condition="String.IsEqual(Skin.String(findit_accent),amber)">Amber</value>
+		<value>Crimson</value>
+	</variable>
+	<variable name="FindItMutedColorVar">
+		<value condition="Skin.HasSetting(findit_enhanced_contrast)">FFF2F2F2</value>
+		<value>FFB3B3B3</value>
+	</variable>
+	<variable name="FindItCardColorVar">
+		<value condition="Skin.HasSetting(findit_enhanced_contrast)">FF2B2C31</value>
+		<value>FF18191D</value>
+	</variable>
+	<variable name="FindItBrandFontVar">
+		<value condition="Skin.HasSetting(findit_large_text)">font_findit_brand_large</value>
+		<value>font_findit_brand</value>
+	</variable>
+	<variable name="FindItNavFontVar">
+		<value condition="Skin.HasSetting(findit_large_text)">font_findit_nav_large</value>
+		<value>font_findit_nav</value>
+	</variable>
+	<variable name="FindItHeroFontVar">
+		<value condition="Skin.HasSetting(findit_large_text)">font_findit_hero_large</value>
+		<value>font_findit_hero</value>
+	</variable>
+	<variable name="FindItHeroCompactFontVar">
+		<value condition="Skin.HasSetting(findit_large_text)">font_findit_hero_compact_large</value>
+		<value>font_findit_hero_compact</value>
+	</variable>
+	<variable name="FindItShelfFontVar">
+		<value condition="Skin.HasSetting(findit_large_text)">font_findit_shelf_large</value>
+		<value>font_findit_shelf</value>
+	</variable>
+	<variable name="FindItMetaFontVar">
+		<value condition="Skin.HasSetting(findit_large_text)">font_findit_meta_large</value>
+		<value>font_findit_meta</value>
+	</variable>
+	<variable name="FindItCaptionFontVar">
+		<value condition="Skin.HasSetting(findit_large_text)">font_findit_caption_large</value>
+		<value>font_findit_caption</value>
+	</variable>
 	<variable name="FindItDiscoveryArtVar">
 		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>

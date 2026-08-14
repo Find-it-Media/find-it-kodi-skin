@@ -43,7 +43,7 @@
 				</control>
 				<control type="label">
 					<left>62</left><top>13</top><width>520</width><height>52</height>
-					<font>font_findit_meta</font><textcolor>findit_muted</textcolor><aligny>center</aligny>
+					<font>$VAR[FindItMetaFontVar]</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><aligny>center</aligny>
 					<label>LOADING $PARAM[header]…</label>
 				</control>
 			</control>
@@ -86,7 +86,7 @@
 					<top>56</top>
 					<width>640</width>
 					<height>34</height>
-					<font>font_findit_meta</font>
+					<font>$VAR[FindItMetaFontVar]</font>
 					<textcolor>$VAR[FindItAccentColorVar]</textcolor>
 					<label>FIND IT SPOTLIGHT  •  $INFO[Container($PARAM[list_id]).CurrentItem] OF $INFO[Container($PARAM[list_id]).NumItems]</label>
 				</control>
@@ -96,7 +96,7 @@
 					<top>96</top>
 					<width>730</width>
 					<height>108</height>
-					<font>font_findit_hero_compact</font>
+					<font>$VAR[FindItHeroCompactFontVar]</font>
 					<textcolor>white</textcolor>
 					<aligny>center</aligny>
 					<label>$INFO[Container($PARAM[list_id]).ListItem.Label]</label>
@@ -106,8 +106,8 @@
 					<top>210</top>
 					<width>650</width>
 					<height>36</height>
-					<font>font_findit_meta</font>
-					<textcolor>findit_muted</textcolor>
+					<font>$VAR[FindItMetaFontVar]</font>
+					<textcolor>$VAR[FindItMutedColorVar]</textcolor>
 					<label>$INFO[Container($PARAM[list_id]).ListItem.Year]  $INFO[Container($PARAM[list_id]).ListItem.Rating,  RATING ]  $INFO[Container($PARAM[list_id]).ListItem.Genre,  • ]</label>
 				</control>
 				<control type="textbox">
@@ -115,7 +115,7 @@
 					<top>250</top>
 					<width>650</width>
 					<height>64</height>
-					<font>font_findit_meta</font>
+					<font>$VAR[FindItMetaFontVar]</font>
 					<textcolor>white</textcolor>
 					<label>$INFO[Container($PARAM[list_id]).ListItem.Plot]</label>
 					<visible>!Skin.HasSetting(findit_hide_hero_plot)</visible>
@@ -142,7 +142,7 @@
 					<top>338</top>
 					<width>218</width>
 					<height>54</height>
-					<font>font_findit_nav</font>
+					<font>$VAR[FindItNavFontVar]</font>
 					<textcolor>white</textcolor>
 					<align>center</align>
 					<aligny>center</aligny>
@@ -159,7 +159,7 @@
 				</control>
 				<control type="label">
 					<right>42</right><top>264</top><width>320</width><height>30</height>
-					<font>font20_title</font><textcolor>findit_muted</textcolor><align>right</align>
+					<font>font20_title</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><align>right</align>
 					<label>LEFT / RIGHT TO BROWSE</label>
 				</control>
 				<control type="panel" id="$PARAM[list_id]">
@@ -176,7 +176,7 @@
 					<itemlayout width="226" height="150">
 						<control type="image">
 							<left>4</left><top>4</top><width>214</width><height>142</height>
-							<texture colordiffuse="findit_card">colors/white.png</texture>
+							<texture colordiffuse="$VAR[FindItCardColorVar]">colors/white.png</texture>
 						</control>
 						<control type="image">
 							<left>4</left><top>4</top><width>214</width><height>82</height>
@@ -186,14 +186,14 @@
 						</control>
 						<control type="textbox">
 							<left>18</left><top>89</top><width>186</width><height>52</height>
-							<font>font20_title</font><textcolor>findit_muted</textcolor>
+							<font>font20_title</font><textcolor>$VAR[FindItMutedColorVar]</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</itemlayout>
 					<focusedlayout width="226" height="150">
 						<control type="image">
 							<left>4</left><top>4</top><width>214</width><height>142</height>
-							<texture colordiffuse="findit_card">colors/white.png</texture>
+							<texture colordiffuse="$VAR[FindItCardColorVar]">colors/white.png</texture>
 						</control>
 						<control type="image">
 							<left>4</left><top>4</top><width>214</width><height>82</height>
@@ -307,7 +307,7 @@
 					<top>0</top>
 					<width>900</width>
 					<height>46</height>
-					<font>font_findit_shelf</font>
+					<font>$VAR[FindItShelfFontVar]</font>
 					<textcolor>white</textcolor>
 					<label>$PARAM[header]</label>
 				</control>
@@ -366,7 +366,7 @@
 					<top>0</top>
 					<width>900</width>
 					<height>46</height>
-					<font>font_findit_shelf</font>
+					<font>$VAR[FindItShelfFontVar]</font>
 					<textcolor>white</textcolor>
 					<label>$PARAM[header]</label>
 				</control>
@@ -454,7 +454,7 @@
 				<visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating]</visible>
 				<control type="label">
 					<left>4</left><top>0</top><width>900</width><height>46</height>
-					<font>font_findit_shelf</font><textcolor>white</textcolor><label>$PARAM[header]</label>
+					<font>$VAR[FindItShelfFontVar]</font><textcolor>white</textcolor><label>$PARAM[header]</label>
 				</control>
 				<control type="fixedlist" id="$PARAM[list_id]">
 					<left>0</left><top>58</top><right>0</right><height>222</height>
@@ -482,7 +482,7 @@
 						</control>
 						<control type="label">
 							<left>30</left><top>124</top><width>280</width><height>42</height>
-							<font>font_findit_nav</font><textcolor>white</textcolor><aligny>center</aligny>
+							<font>$VAR[FindItNavFontVar]</font><textcolor>white</textcolor><aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label><scroll>true</scroll>
 						</control>
 					</itemlayout>
@@ -511,12 +511,12 @@
 							</control>
 							<control type="label">
 								<left>30</left><top>118</top><width>246</width><height>42</height>
-								<font>font_findit_nav</font><textcolor>white</textcolor><aligny>center</aligny>
+								<font>$VAR[FindItNavFontVar]</font><textcolor>white</textcolor><aligny>center</aligny>
 								<label>$INFO[ListItem.Label]</label><scroll>true</scroll>
 							</control>
 							<control type="label">
 								<right>28</right><top>123</top><width>42</width><height>32</height>
-								<font>font_findit_meta</font><textcolor>$VAR[FindItAccentColorVar]</textcolor><align>right</align>
+								<font>$VAR[FindItMetaFontVar]</font><textcolor>$VAR[FindItAccentColorVar]</textcolor><align>right</align>
 								<label>›</label><visible>Control.HasFocus($PARAM[list_id])</visible>
 							</control>
 						</control>

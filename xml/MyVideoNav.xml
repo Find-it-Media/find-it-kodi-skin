@@ -91,9 +91,9 @@
 				<depth>DepthBars</depth>
 				<control type="image"><left>0</left><top>0</top><width>1920</width><height>112</height><texture colordiffuse="findit_panel">colors/white.png</texture></control>
 				<control type="image"><left>72</left><top>30</top><width>44</width><height>44</height><aspectratio>keep</aspectratio><texture>findit-mark-v2.png</texture></control>
-				<control type="label"><left>130</left><top>23</top><width>340</width><height>58</height><font>font_findit_brand</font><textcolor>$VAR[FindItAccentColorVar]</textcolor><aligny>center</aligny><label>FIND IT</label></control>
-				<control type="label"><left>500</left><top>22</top><width>900</width><height>62</height><font>font_findit_shelf</font><textcolor>white</textcolor><aligny>center</aligny><label>$VAR[FindItDirectoryHeadingVar]</label></control>
-				<control type="label"><right>72</right><top>28</top><width>360</width><height>48</height><font>font_findit_meta</font><textcolor>findit_muted</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container.NumItems] ITEMS</label></control>
+				<control type="label"><left>130</left><top>23</top><width>340</width><height>58</height><font>$VAR[FindItBrandFontVar]</font><textcolor>$VAR[FindItAccentColorVar]</textcolor><aligny>center</aligny><label>FIND IT</label></control>
+				<control type="label"><left>500</left><top>22</top><width>900</width><height>62</height><font>$VAR[FindItShelfFontVar]</font><textcolor>white</textcolor><aligny>center</aligny><label>$VAR[FindItDirectoryHeadingVar]</label></control>
+				<control type="label"><right>72</right><top>28</top><width>360</width><height>48</height><font>$VAR[FindItMetaFontVar]</font><textcolor>$VAR[FindItMutedColorVar]</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Container.NumItems] ITEMS</label></control>
 				<!-- Full navigation is deliberately reserved for Home. Directory views are
 				     task-focused and return through the explicit BACK card or remote Back. -->
 				<control type="button"><left>480</left><top>12</top><width>920</width><height>84</height><label></label><texturefocus></texturefocus><texturenofocus></texturenofocus><onclick>Action(Back)</onclick></control>

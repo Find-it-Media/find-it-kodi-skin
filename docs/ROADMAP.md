@@ -2,7 +2,7 @@
 
 ## Milestone 0 — technical contract
 
-- Confirm the minimum Kodi release and matching `xbmc.gui` API.
+- [x] Support Kodi 21 (Omega) with the matching `xbmc.gui 5.17.0` API.
 - Create the valid skin add-on manifest and 1080p directory structure.
 - Add XML/schema validation and deterministic zip packaging.
 - Define colour, typography, dimensions, variables, and reusable includes.
