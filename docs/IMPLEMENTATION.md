@@ -33,7 +33,9 @@ prioritise their respective media; Lists combines curated poster shelves with
 genre, Smart Pick, favourite, and provider entry points; Settings exposes skin,
 add-on, and Kodi controls without media clutter.
 
-The Live TV destination also exposes optional playback services through Find
+The Live TV destination opens directly onto recently watched channels and the
+full channel line-up, with current EPG titles and progress shown on every card.
+Guide is the only secondary action on that page. Optional playback services remain in Find
 It's allowlisted integration route: official Trakt, TVTunes, and TheIntroDB.
 TheIntroDB owns its skip overlay, network calls, privacy controls, and settings;
 the skin only launches installation or configuration.

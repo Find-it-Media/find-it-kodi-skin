@@ -44,12 +44,8 @@ class SkinContractTests(unittest.TestCase):
         self.assertIsNotNone(menu)
         ids = [item.find("property[@name='id']").text for item in menu.findall("./content/item")]
         self.assertEqual(ids, ["home", "shows", "movies", "lists", "livetv", "settings"])
-        self.assertIn("ActivateWindow(TVChannels)", home)
         self.assertIn("ActivateWindow(TVGuide)", home)
         self.assertIn("addon_id=pvr.iptvsimple", home)
-        self.assertIn("addon_id=script.trakt", home)
-        self.assertIn("addon_id=service.tvtunes", home)
-        self.assertIn("addon_id=plugin.video.tidb", home)
         for section in ids:
             self.assertIn("ListItem.Property(id),{})".format(section), home)
         self.assertIn("FIND IT", home)
@@ -62,6 +58,26 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn('<onleft condition="Container(9000).HasFocus(0)">9101</onleft>', home)
         self.assertIn("Control.HasFocus(9100)", home)
         self.assertIn("Control.HasFocus(9101)", home)
+
+    def test_live_tv_is_channel_first_and_epg_aware(self):
+        home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")
+        start = home.index('<control type="group" id="8000">')
+        end = home.index("<!-- SETTINGS:", start)
+        live_tv = home[start:end]
+        self.assertIn("RECENTLY WATCHED", live_tv)
+        self.assertIn("ALL CHANNELS", live_tv)
+        self.assertIn("pvr://channels/tv/*?view=lastplayed", live_tv)
+        self.assertIn("pvr://channels/tv/*", live_tv)
+        self.assertIn('target="tvchannels"', live_tv)
+        self.assertIn("ListItem.ChannelName", live_tv)
+        self.assertIn("ListItem.EpgEventTitle", live_tv)
+        self.assertIn("ListItem.Progress", live_tv)
+        self.assertIn("ActivateWindow(TVGuide)", live_tv)
+        self.assertNotIn("TVRecordings", live_tv)
+        self.assertNotIn("TVTimers", live_tv)
+        self.assertNotIn("addon_id=script.trakt", live_tv)
+        self.assertNotIn("addon_id=service.tvtunes", live_tv)
+        self.assertNotIn("addon_id=plugin.video.tidb", live_tv)
 
     def test_home_uses_one_safe_area_and_settings_preview(self):
         home = (ROOT / "xml" / "Home.xml").read_text(encoding="utf-8")

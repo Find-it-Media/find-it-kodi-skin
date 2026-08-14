@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2 - 2026-08-14
+
+- Replaced the Live TV launcher grid with channel-first, EPG-aware rails.
+- Added Recently Watched ordering, a scrollable full channel line-up, channel
+  logos, current-program titles, and live progress at a glance.
+- Reduced the page to one secondary Guide action and moved setup and playback
+  tools back to Settings → Integrations.
+
 ## 0.3.1 - 2026-08-14
 
 - Added TheIntroDB to the Live TV playback-tools row with a dedicated remote

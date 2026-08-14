@@ -34,6 +34,7 @@ attributed Estuary compatibility foundation.
 - Full-screen details with native Play, options and artwork actions.
 - Live style preview and configurable accent, density and motion.
 - Search and power utilities with deterministic remote navigation.
+- Channel-first Live TV with recently watched and all-channel EPG rails.
 - Accessible contrast, artwork fallbacks and 1080p/4K scaling.
 
 The skin complements `plugin.video.findit`, but remains a normal Kodi skin for
@@ -76,12 +77,12 @@ future skin releases through the same source.
 
 ### Direct ZIP
 
-1. Download `skin.findit-0.3.1.zip` from the
+1. Download `skin.findit-0.3.2.zip` from the
    [latest release](https://github.com/Find-it-Media/find-it-kodi-skin/releases/latest).
 2. In Kodi 21, open **Add-ons → Install from zip file**.
 3. Select the ZIP and accept Kodi's prompt to switch skins.
 
-Version 0.3.1 is a preview intended for Kodi 21.
+Version 0.3.2 is a preview intended for Kodi 21.
 
 ## Personalise it
 
@@ -114,7 +115,7 @@ That keeps focused tasks quiet without making them feel like a different app.
 ```bash
 python3 -m unittest discover -s tests -v
 python3 tools/build_zip.py
-unzip -t dist/skin.findit-0.3.0.zip
+unzip -t dist/skin.findit-0.3.2.zip
 ```
 
 Start with the [vision](docs/VISION.md), [design system](docs/DESIGN_SYSTEM.md),
